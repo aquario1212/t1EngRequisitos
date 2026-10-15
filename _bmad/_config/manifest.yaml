@@ -1,0 +1,29 @@
+installation:
+  version: 6.12.4
+  installDate: 2026-10-15T00:33:56.266Z
+  lastUpdated: 2026-10-15T00:33:56.266Z
+  installShims: false
+modules:
+  - name: core
+    version: 6.12.4
+    installDate: 2026-10-15T00:33:55.799Z
+    lastUpdated: 2026-10-15T00:33:56.263Z
+    source: built-in
+    npmPackage: null
+    repoUrl: null
+  - name: bmm
+    version: 6.12.4
+    installDate: 2026-10-15T00:33:56.171Z
+    lastUpdated: 2026-10-15T00:33:56.266Z
+    source: built-in
+    npmPackage: null
+    repoUrl: null
+ides:
+  - claude-code
+  - codex
+  - cursor
+  - antigravity-cli
+  - github-copilot
+  - gemini
+  - antigravity
+  - grok

@@ -1,0 +1,109 @@
+food tec baseada no perfil do consumidor
+- impacto nutricional do alimento
+- acessoria de corrida (orientação)
+- forma de comprar (rotina, orçamento, etc...)
+- guia brasileiro de alimentação e nutrientes brasileiro
+- NOME; Palpite
+- foco baixa renda
+- treino e nutrição
+
+perguntas/respostas; 
+- aplicativo no celular
+- Login (Altura, peso, nascimento, gênero, objetivo, onde você compra, lista de compra)
+- vendar para a acessoria de corrida
+- whitelable
+- Assinatura 
+- Metas semanal
+- vender para CNPJ
+- perfil de compra
+- User --> app
+- nutri/cpnj --> portal
+- nutri pode editar o relatório
+- relatório semanal
+- Integração com maps e strava (fora do mvp)
+- guia de nutrientes pelo perfil da pessoa
+- Não mudar a routine
+ 
+
+
+(TREINAMENTO ONLINE, ver o app)
+
+USER --> API - Valida --> nutri
+|---------> empresa <---------|
+
+
+
+anotações do outro grupo 
+
+Mestrado gestoa negocios
+
+Montar startup de perfil do consumidor pprecisa erante compra de alimentos
+
+De que forma consome nutriente impactam na saúde e meio ambiente
+
+Nem sempre tem dinheiro, as vezes nutri fez lista que gosta de comer, ma sem grana
+
+N tem boa nutrição e nao é ppr falta de recursos
+
+
+Pegou corredores de rua, as vezes corre, mas n tem aliemntação adequada, cleites serao assessorias de corridas para cuidar dos seus alunos.
+
+
+Nem falta e dinheiro as vezes, mas de conhecimento sobre o que prpecisa. Impacta o que tme de nutrição
+
+
+Tme guia brasil de nutrição e nutrientes, base técnica, diz o que o ser humano preisa no dia 
+
+
+PALPITE , nome do projeto
+
+Quer speech to text, falar o que comeu e meida etc.
+
+
+Comparação, pode inserir dados no guia, pode pegar guia, tem no gov, e usar como base. Confore perfil da pessoa, da as infos de nutrição
+
+
+Vai ser vendido par aum grupo , vender para assesoria de orridas, auxiliar melhor treino alunos
+Nao sabe o que consome de alimentos, vai dar analise do que come e o que deveria comer, tem q ter uma nutricionista
+
+Serviço WHITE LABEL
+
+
+belkis, eng alimentos
+
+A ideia é ser um negócio B2B, mas com uma vertente social , porém inicialmente, MVP a ideia é pegar treino e nutrição.
+
+Pega a SEMANA
+
+
+Medico, nutricionista
+
+
+Oq pd ser balizador? Qtd x compra alimentos
+
+
+Estrutura para exames metabólicos (n entra no MVP)
+
+
+
+
+DESAFIO: Passar credibilidade para algo q n tem tanta precisão (medida da comida)
+
+
+entra-> cadastro ->
+
+
+Pessoa leva palpite para nutri, que vai validar
+
+
+
+NÃO É WHITE LABEL -> Ela vai colocar no ar, porém cada cnpj vai estar ligado a um cpf, ent so pessoas “cadastradas”, vao ter acesso.
+
+
+Limitr apenas para grupos de corrida
+
+
+Écnico de alimentção e treinos? Hoje recebe em plataforma, improtante saber gasto calórico
+
+
+Emitir relatórios semanais

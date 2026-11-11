@@ -466,41 +466,235 @@ A tabela abaixo demonstra a **coerência e rastreabilidade completa** (**Entrevi
 
 ---
 
-# 6. Anexo A – PRD Produzido pelo BMAD Method (Item 10.6)
+# 6. Anexo A – Transcrição Integral da Sessão de Elicitação em Party Mode (Organizada por Rodadas)
 
-*(Abaixo encontra-se a reprodução integral do artefato gerado pelo workflow `bmad-prd` em [`_bmad-output/planning-artifacts/prd-palpite/prd.md`](../_bmad-output/planning-artifacts/prd-palpite/prd.md), preservando as marcações originais `[ASSUMPTION]` que foram objeto da Análise Crítica na Seção 4 deste relatório).*
+Registro integral do diálogo conduzido na sessão de *Party Mode* (`bmad-party-mode`, sala `palpite-elicitacao`), em ordem cronológica.
+**Leitura importante:** **Mary**, **John**, **Sally** e **Winston** são agentes nativos do método BMAD (`v6.12.4`) interpretados por IA. Os participantes **Belkis**, **Dra. Camila**, **Carlos** e **Rodrigo** são **personas simuladas** configuradas pelo grupo em `_bmad/custom/bmad-party-mode.toml` para representar perspectivas de stakeholders; suas falas e propostas constituem simulações de apoio à investigação e não são respostas nem decisões confirmadas da cliente real.
 
 ---
 
-> ### Product Requirements Document (PRD) – Palpite (MVP)
-> - **Status:** `final` | **Workflow:** `bmad-prd` | **Idioma:** `pt-br`
->
-> #### 1. Visão Geral e Propósito do Produto
-> O **Palpite** é uma plataforma *FoodTech* (Aplicativo Mobile + Portal Web + API de Análise Nutricional) voltada à orientação alimentar acessível, baseada no perfil de compra, orçamento e rotina do consumidor, utilizando como referencial técnico oficial o **Guia Alimentar para a População Brasileira** (Ministério da Saúde) e tabelas nacionais de composição de alimentos.
-> Em seu **MVP**, opera no modelo **B2B2C por assinatura**, comercializado para **Assessorias de Corrida (CNPJ)**, vinculando os alunos corredores (**CPF**) no aplicativo móvel e validando os relatórios semanais por meio de uma **Nutricionista** em um Portal Web.
->
-> #### 2. Requisitos Funcionais Gerados no PRD (`bmad-prd`)
-> - **FR-01 (Controle de Acesso Vinculado):** Login no app móvel restrito a CPFs ativos sob o CNPJ de uma assessoria assinante.
-> - **FR-02 (Gestão de CPFs pelo CNPJ):** Inclusão, consulta e inativação de CPFs pelo gestor da assessoria no Portal Web.
-> - **FR-03 (Preservação de Histórico do CPF) `[ASSUMPTION]`:** Suspensão de acesso ao inativar vínculo com preservação do histórico sob titularidade do CPF.
-> - **FR-04 (Checkout Self-Service de Faturamento B2B via Cartão/Pix) `[ASSUMPTION]`:** Módulo financeiro automatizado com cobrança recorrente e emissão automática de nota fiscal. *(Nota: Modificado pelo grupo na Análise Crítica).*
-> - **FR-05 (Cadastro de Perfil do Corredor):** Coleta de nome, CPF, nascimento, gênero, altura, peso, objetivo, onde compra e lista de compras.
-> - **FR-06 (Cadastro de Alergias e Restrições Clínicas) `[ASSUMPTION]`:** Campos obrigatórios de alergias, intolerâncias e patologias no cadastro inicial. *(Nota: Mantido como hipótese para validação).*
-> - **FR-07 (Registro de Lista de Compras e Orçamento):** Cadastro e atualização de itens e quantidades compradas no período.
-> - **FR-08 (Informação de Volume/Gasto de Treino Semanal no MVP) `[ASSUMPTION]`:** Registro manual simplificado da carga de treino semanal na ausência do Strava. *(Nota: Mantido como premissa para validação).*
-> - **FR-09 (Entrada de Refeições por Voz):** Captura de áudio com conversão *speech-to-text* de alimentos e medidas caseiras.
-> - **FR-10 (Confirmação Visual de Medidas Caseiras) `[ASSUMPTION]`:** Cartões visuais pós-áudio para confirmação rápida pelo usuário. *(Nota: Mantido como hipótese de UX).*
-> - **FR-11 (Motor de Comparação com o Guia Alimentar Brasileiro):** Cruzamento de consumo, balizador Quantidade × Compra de Alimentos, perfil/treino e Guia Alimentar Brasileiro.
-> - **FR-12 (Cálculo de Índice de Pegada Ecológica e Carbono da Cesta de Compras) `[ASSUMPTION]`:** Score numérico de emissão de CO₂ por item da lista de compras. *(Nota: Descartado do MVP pelo grupo).*
-> - **FR-13 (Geração do Relatório Semanal Preliminar – "O Palpite"):** Consolidação semanal pela API com status `Aguardando Validação`.
-> - **FR-14 (Edição e Validação Obrigatória pela Nutricionista):** Revisão, edição e aprovação do relatório semanal no Portal Web com registro de CRN.
-> - **FR-15 (Liberação de Prévia Automática após 24h sem Validação) `[ASSUMPTION]`:** Liberação automática da versão preliminar caso a nutricionista não valide em 24h. *(Nota: Modificado/Rejeitado pelo grupo na Análise Crítica por violar regra de negócio e CFN).*
-> - **FR-16 (Visualização do Relatório e Metas no App):** Exibição do relatório validado e metas semanais no aplicativo do corredor.
-> - **FR-17 (Ranking Gamificado de Nutrição entre Corredores da Assessoria) `[ASSUMPTION]`:** Placar comparativo entre alunos do mesmo CNPJ. *(Nota: Descartado pelo grupo na Análise Crítica).*
->
-> #### 3. Requisitos Não Funcionais Gerados no PRD (`bmad-prd`)
-> - **NFR-01 (Privacidade e Conformidade com a LGPD) `[ASSUMPTION]`:** Sigilo dos dados sensíveis de saúde e orçamento perante o CNPJ contratante.
-> - **NFR-02 (Isolamento de Dados Multi-Tenant):** Isolamento lógico estrito entre diferentes CNPJs.
-> - **NFR-03 (Desempenho do Speech-to-Text) `[ASSUMPTION]`:** Retorno da transcrição em até 5 segundos.
-> - **NFR-04 (Usabilidade e Baixa Fricção):** Registro por voz em até 3 interações.
-> - **NFR-05 (Conformidade Ética / CFN):** Identificação obrigatória do CRN da nutricionista validadora e referência ao Guia Alimentar Brasileiro.
+### 01 · Grupo (Solicitação de Proposta de Participantes – Etapa 5)
+> *"Analise o caso apresentado (Projeto Palpite – FoodTech baseada no perfil de compra do consumidor voltada a assessorias de corrida) e proponha os agentes e/ou personas que deveriam participar de uma sessão de elicitação de requisitos. Para cada participante, indique seu papel, interesses relacionados ao sistema e contribuição esperada. Diferencie agentes do BMAD de personas simuladas. Não inicie a elicitação antes que o grupo analise a proposta."*
+
+### 02 · Proposta Inicial de Composição (BMAD)
+Proposta inicial apresentada pela ferramenta: cinco agentes nativos do BMAD e quatro personas simuladas de stakeholders do domínio. As personas são representações hipotéticas e não substituem entrevistas reais.
+
+| Participante | Tipo | Papel, Interesses e Contribuição Proposta |
+| :--- | :--- | :--- |
+| **📊 Mary (`bmad-agent-analyst`)** | Agente BMAD | **Analista de Negócios:** facilitar a elicitação, investigar regras B2B2C (vínculo CNPJ ↔ CPF), uso do Guia Alimentar Brasileiro, identificar lacunas e distinguir evidência da entrevista de hipótese. |
+| **📋 John (`bmad-agent-pm`)** | Agente BMAD | **Gerente de Produto:** investigar objetivos, prioridades e limites do escopo inicial (MVP), garantindo exclusão de Strava, Maps, exames metabólicos e white-label. |
+| **🎨 Sally (`bmad-agent-ux-designer`)** | Agente BMAD | **UX Designer:** explorar a jornada de uso do corredor por voz (*speech-to-text*) em medidas caseiras sem alterar sua rotina, e a usabilidade do Portal Web da nutricionista. |
+| **🏗️ Winston (`bmad-agent-architect`)** | Agente BMAD | **Arquiteto de Sistemas:** examinar decisões técnicas, privacidade de dados sensíveis de saúde (LGPD), isolamento de acesso entre diferentes CNPJs e processamento de voz. |
+| **💻 Amelia (`bmad-agent-dev`)** | Agente BMAD | **Desenvolvedora Sênior:** transformar ideias em código, estrutura de banco de dados e testes automatizados (*red-green-refactor*). |
+| **🥗 Belkis (`belkis-cliente`)** | Persona Simulada | **Idealizadora / Engenheira de Alimentos:** representar a visão do produto, o balizador Quantidade × Compra de alimentos e o equilíbrio entre propósito social e negócio B2B. |
+| **🩺 Dra. Camila (`camila-nutri`)** | Persona Simulada | **Nutricionista Validadora (Portal Web):** representar o rigor ético do CFN, a preocupação com medidas caseiras imprecisas e a rotina de revisão e edição de relatórios semanais. |
+| **🏃‍♂️ Carlos (`carlos-corredor`)** | Persona Simulada | **Corredor de Rua / Aluno (App Mobile):** representar o usuário final com rotina corrida e orçamento restrito (compras em atacarejo), que deseja praticidade por áudio sem pesar comida. |
+| **🎽 Rodrigo (`rodrigo-assessoria`)** | Persona Simulada | **Dono e Treinador da Assessoria (CNPJ):** representar o contratante B2B interessado na retenção dos alunos, gestão de CPFs ativos/inativos e custo-benefício da assinatura. |
+
+*Pergunta ao grupo: aprovam a composição ou desejam incluir, excluir ou alterar participantes antes de iniciarmos o Party Mode?*
+
+---
+
+### 03 · Grupo (Análise Crítica e Decisão sobre a Composição)
+> *"Analisamos criticamente a proposta inicial e definimos três decisões antes de iniciar a sessão:*
+> *1. **Exclusão da agente Amelia (`bmad-agent-dev`):** O papel dela é voltado à codificação e testes unitários, o que é prematuro durante a elicitação de requisitos de negócio e usuário; as restrições técnicas e de arquitetura já estão cobertas pelo Winston.*
+> *2. **Refinamento da persona Carlos (`carlos-corredor`):** Ajustamos seu perfil para representar explicitamente tanto o corredor amador vinculado a uma assessoria quanto o consumidor de baixa renda/orçamento controlado (que compra por mês/quinzena em atacarejo e não consegue seguir dietas caras).*
+> *3. **Não inclusão de persona de Médico:** Embora 'médico' e 'exames metabólicos' apareçam nas anotações preliminares da entrevista, a cliente definiu que exames metabólicos não entram no MVP. Portanto, mantemos apenas a Dra. Camila (Nutricionista) como profissional de saúde.*
+> *Com essa composição final (4 agentes BMAD: Mary, John, Sally e Winston; e 4 personas simuladas: Belkis, Dra. Camila, Carlos e Rodrigo), podemos iniciar a sessão em Party Mode."*
+
+---
+
+### 04 · Abertura da Elicitação em Party Mode (Roda · Agentes e Personas Simuladas)
+A sessão iniciou na sala `palpite-elicitacao` com **Mary**, **John**, **Sally** e **Winston** (agentes BMAD) e as personas simuladas **Belkis**, **Dra. Camila**, **Carlos** e **Rodrigo**.
+
+- **🥗 Belkis — persona simulada:** Olá, pessoal! O **Palpite** nasceu para ajudar corredores de rua a comerem melhor usando o **Guia Alimentar para a População Brasileira**, respeitando a rotina e o bolso deles. No MVP, vamos vender a assinatura para o CNPJ das assessorias de corrida, vinculando o CPF de cada aluno sob a marca única *Palpite* (não é *white-label*), e todo relatório semanal passa pela validação de uma nutricionista no Portal Web.
+- **🏃‍♂️ Carlos — persona simulada:** Ótimo não querer mudar minha rotina, Belkis, porque eu compro tudo no atacarejo e não tenho tempo nem dinheiro pra ficar pesando comida em balança! Se eu puder só mandar um áudio falando *"hoje comi duas escumadeiras de arroz, feijão, ovo e corri 8 km"*, aí eu uso.
+- **🩺 Dra. Camila — persona simulada:** Carlos, eu entendo a sua correria, mas "duas escumadeiras" de que tamanho? Belkis, se o sistema vai gerar um relatório semanal com o meu nome e meu CRN assinando embaixo, eu preciso ter certeza de que o algoritmo não está inventando calorias nem ignorando uma hipertensão ou intolerância! Além disso, se a integração com o Strava ficou fora do MVP, de onde vem o gasto calórico real do treino dele?
+- **🎽 Rodrigo — persona simulada:** Boa pergunta, Dra. Camila! Como dono da assessoria que vai pagar a mensalidade desse sistema no meu CNPJ, eu também quero saber: quem passa o treino da semana pro Palpite sou eu no portal, ou é o próprio Carlos no app? E mais: essa nutricionista que valida o relatório semanal é contratada pela minha assessoria ou já vem inclusa na assinatura do Palpite?
+- **📊 Mary — agente BMAD:** Excelente! Já na abertura surgiram três lacunas críticas que não ficaram fechadas na entrevista inicial: **modelo de alocação da nutricionista**, **origem dos dados de treino sem o Strava** e **tratamento da imprecisão nas medidas por voz**.
+- **📋 John — agente BMAD:** Pessoal do grupo de Engenharia de Requisitos, qual assunto vocês querem colocar na mesa primeiro?
+
+---
+
+### 05 · Rodada 1 – Pergunta do Grupo (Vinicius Faraco)
+> **🗣️ Vinicius Faraco (Grupo):** *"Na entrevista com a Belkis, ficou definido que o app não é white-label, mas restringe o acesso vinculando o CPF do aluno ao CNPJ da assessoria, e que todo relatório semanal precisa ser validado por uma nutricionista no Portal Web. Queremos confrontar a visão do Rodrigo (Assessoria), da Dra. Camila (Nutri) e da Mary (Analista):*
+> *1) Essa nutricionista pertence à assessoria ou ao Palpite?*
+> *2) O que acontece com o histórico do aluno (CPF) se ele sair da assessoria ou ficar inadimplente?*
+> *3) Sem integração com o Strava no MVP, como exatamente o dado de treino/gasto calórico entra no sistema?"*
+
+### 06 · Rodada 1 – Respostas da Roda (Agentes e Personas Simuladas)
+- **🎽 Rodrigo — persona simulada (Assessoria CNPJ):** Vou direto ao ponto: na minha assessoria eu tenho treinadores de educação física, não tenho nutricionista contratada na folha! Se eu tiver que contratar uma nutricionista por fora além de pagar a assinatura do **Palpite**, a conta não fecha. Pra mim, ou o Palpite já inclui a validação nutricional no pacote da assinatura, ou permite que uma nutri parceira nossa use o portal se a assessoria já tiver uma. Agora, sobre o CPF: se o aluno parou de pagar a assessoria, eu preciso de um botão simples no Portal do CNPJ para **inativar o vínculo daquele CPF** imediatamente. Não vou pagar licença de ex-aluno!
+- **🥗 Belkis — persona simulada (Cliente):** O Rodrigo tocou num ponto central! A ideia da assinatura B2B é justamente entregar a solução completa para a assessoria cuidar do aluno. Na entrevista inicial eu falei que *"tem que ter uma nutricionista"* e que *"nutri/CNPJ acessam o portal"*, mas não ficou detalhado nas notas se a nutricionista é 100% fornecida pelo Palpite ou cadastrada pela assessoria. Na minha visão, o Palpite pode fornecer a validação nutricional como parte do serviço ou permitir vincular nutricionista parceira.
+- **📊 Mary — agente BMAD (Analista):** Vamos separar imediatamente o que é **Fato da Entrevista** do que é **Hipótese / Pendência de Validação**:
+  - **Confirmado na entrevista:** O acesso vincula CNPJ a CPF, não é *white-label*, existe um Portal Web para Nutri/CNPJ e a nutricionista pode editar e validar o relatório semanal.
+  - **Ainda precisa de validação (PV01):** Quem custeia/fornece a nutricionista (se ela faz parte da operação do *Palpite* inclusa na assinatura B2B ou se cada assessoria cadastra a sua).
+  - **Proposta para o histórico do CPF:** Pela LGPD, os dados de saúde e consumo pertencem ao titular (o corredor Carlos). Se o CNPJ inativar o vínculo por saída ou inadimplência, o acesso do aluno para gerar novos relatórios é suspenso, mas o histórico permanece vinculado ao CPF dele caso ele migre para outra assessoria ou seja reativado.
+- **🏃‍♂️ Carlos — persona simulada (Corredor CPF):** Isso mesmo! Se eu mudar da assessoria do Rodrigo pra outra assessoria que também usa o Palpite, não quero perder meu histórico nem ter que preencher minha altura, peso e lista de compras do zero. E sobre o **treino da semana**: eu já recebo minha planilha de corrida toda segunda-feira. Se não tem Strava no MVP, eu não quero digitar planilha inteira. No máximo escolher no app *"Essa semana corri 3x (leve/moderado/pesado)"* ou falar no áudio!
+- **🩺 Dra. Camila — persona simulada (Nutricionista):** Carlos, se você só falar *"corri pesado"*, eu não sei se você gastou 300 kcal ou 1.200 kcal! Rodrigo, já que você é o treinador, não seria mais confiável o treinador informar no Portal a faixa de volume semanal do aluno ou o aluno informar a quilometragem/tempo semanal aproximado?
+- **📋 John — agente BMAD (PM):** Para o MVP sem Strava, nossa proposta (**PV02**, sujeita a validação com a cliente) é um check-in semanal simplificado onde o corredor informa a frequência e duração/distância aproximada dos treinos da semana (ou o treinador define a faixa de volume no Portal).
+
+---
+
+### 07 · Rodada 2 – Pergunta do Grupo (Gustavo Fernandes)
+> **🗣️ Gustavo Fernandes (Grupo):** *"Carlos quer mandar áudio dizendo 'comi duas escumadeiras de arroz e corri 8km' sem pesar comida, mas a Dra. Camila apontou o risco técnico de validar medidas imprecisas. Perguntamos para Sally (UX), Winston (Arquiteto), Belkis e Dra. Camila: como desenhamos esse fluxo de entrada (lista de compras + relato por voz) para que continue simples para o Carlos, mas dê dados suficientes baseados no Guia Alimentar Brasileiro para a nutricionista validar sem levar meia hora por aluno?"*
+
+### 08 · Rodada 2 – Respostas da Roda (Agentes e Personas Simuladas)
+- **🥗 Belkis — persona simulada (Cliente):** Deixa eu lembrar um ponto essencial que destaquei na entrevista: **o grande balizador é a Quantidade × Compra de Alimentos no período!** O Carlos pode não saber quantos gramas exatos tem na escumadeira dele hoje, mas ele sabe que comprou 5kg de arroz, 2kg de feijão, 3 dúzias de ovos e 2kg de frango! Quando cruzamos a **Lista de Compras** (estoque real adquirido) com os relatos por voz da semana e com o **Guia Alimentar para a População Brasileira** do governo, a imprecisão individual de uma refeição é amortecida pelo teto real da compra semanal/mensal!
+- **🩺 Dra. Camila — persona simulada (Nutricionista):** Agora faz muito mais sentido clínico, Belkis! Se eu tiver apenas o áudio solto *"comi duas colheres de arroz"*, a margem de erro é enorme. Mas se o sistema usa uma **Tabela Padronizada de Medidas Caseiras** (colher de sopa, concha média, escumadeira) E trava o consumo semanal pelo balizador da **Lista de Compras** que ele cadastrou, eu consigo enxergar a proporção real de nutrientes e de alimentos *in natura* vs. ultraprocessados conforme pede o Guia Alimentar Brasileiro! Só que no meu Portal Web eu não posso ouvir 50 áudios de alunos: preciso receber tudo **já transcrito, calculado em tabela comparativa e com alertas visuais** onde o cálculo estiver duvidoso.
+- **🎨 Sally — agente BMAD (UX):** Minha proposta de design para conciliar os dois lados:
+  1. **No App do Carlos (Baixa Fricção):** Quando o Carlos aperta o microfone e fala *"Almocei duas escumadeiras de arroz, uma concha de feijão, dois ovos e salada de tomate"*, o app transcreve via *Speech-to-Text* e exibe cartões visuais simples: `[Arroz: 2 escumadeiras (~160g)] [Feijão: 1 concha (~100g)] [Ovo: 2 unid.]`. O Carlos apenas bate o olho e toca em **"Confirmar"** (ou corrige com um toque).
+  2. **No Portal Web da Dra. Camila (Produtividade):** Ela visualiza diretamente o **Relatório Semanal Pré-Calculado ("O Palpite")**: Consumo estimado vs. Recomendação do Guia Brasileiro para o perfil (altura, peso, idade, gênero, treino), balizado pela lista de compras dele. Ela edita o texto de orientação quando necessário e clica em **"Validar e Liberar"**.
+- **🏃‍♂️ Carlos — persona simulada (Corredor CPF):** Aí sim, Sally! Se eu falar no microfone e já aparecer os bloquinhos só pra eu dar um "OK", eu faço isso em 15 segundos depois do almoço. E a lista de compras eu cadastro quando volto do mercado ou repito a lista da semana anterior alterando só o que mudou!
+- **🏗️ Winston — agente BMAD (Arquiteto):** Do ponto de vista técnico, o fluxo fica: Captura de Áudio no App → API *Speech-to-Text* → Mapeamento de entidades (`alimento + medida caseira`) para os itens do **Guia Alimentar Brasileiro / Tabela TACO (TBCA)** → Cruzamento com `(Lista de Compras)` + `(Perfil e Treino)` → Geração do relatório preliminar → Edição e Validação com registro do CRN da nutricionista no Portal Web.
+- **📊 Mary — agente BMAD (Analista):** Destaco para o registro do grupo: o uso de *speech-to-text*, o Guia Alimentar Brasileiro e o balizador *Quantidade × Compra de alimentos* vieram da entrevista com a cliente. Já a **tela de confirmação visual rápida em cartões pós-áudio (PV04)** é uma proposta de UX construída aqui na roda para resolver o desafio da imprecisão relatado pela cliente.
+
+---
+
+### 09 · Rodada 3 – Pergunta do Grupo (Eduardo Lopes)
+> **🗣️ Eduardo Lopes (Grupo):** *"Queremos explorar as exceções desse fluxo:*
+> *1) E se o áudio do Carlos estiver com ruído ou mencionar um alimento regional/prato pronto que não consta diretamente na base do Guia Alimentar Brasileiro?*
+> *2) E se a Dra. Camila identificar uma restrição grave (ex.: alergia, diabetes, hipertensão ou déficit calórico perigoso) e reprovar o relatório gerado pela API?*
+> *3) O que acontece se o Carlos esquecer de registrar refeições na semana ou se a nutricionista atrasar a validação semanal?"*
+
+### 10 · Rodada 3 – Respostas da Roda (Agentes e Personas Simuladas)
+- **🏗️ Winston — agente BMAD (Arquiteto):** Tratando o ponto 1 (**Exceção E1 – Falha no áudio ou prato não catalogado**): se o *Speech-to-Text* retornar baixa confiança por ruído de rua ou fala incompleta, o app solicita imediatamente a regravação ou correção rápida. Se o alimento falado for regional ou prato composto que não tenha correspondência exata item a item, o sistema o classifica pela **categoria do Guia Alimentar Brasileiro** (*in natura*, minimamente processado, processado ou ultraprocessado) e aplica uma **flag `[Item Aproximado]`** no Portal Web para chamar a atenção da nutricionista.
+- **🩺 Dra. Camila — persona simulada (Nutricionista):** Essa flag é ótima, mas o ponto 2 revelou uma **lacuna séria da entrevista inicial**! Nas notas da entrevista consta que no cadastro o usuário informa *"Altura, peso, nascimento, gênero, objetivo, onde compra e lista de compra"*. **Não foi mencionado nenhum campo sobre alergias alimentares, intolerâncias (lactose, glúten) ou patologias (diabetes, hipertensão)!** Se a API sugerir consumir leite, trigo ou amendoim para um aluno alérgico/intolerante, ou se eu detectar déficit calórico severo para a carga de corrida dele, eu preciso poder **editar/substituir a recomendação no Portal Web** e **registrar um Alerta de Atenção Nutricional**!
+- **🎽 Rodrigo — persona simulada (Assessoria CNPJ):** Concordo! Como treinador, eu não devo ver os dados íntimos do prato ou do bolso do Carlos, mas se a nutricionista detectar que o aluno está com risco energético grave para treinar, receber um aviso geral de atenção no portal da assessoria evita que eu passe um treino exaustivo pra ele!
+- **🏃‍♂️ Carlos — persona simulada (Corredor CPF):** E sobre o ponto 3: vai ter semana corrida no trabalho em que eu só vou lembrar de registrar 3 ou 4 dias no app, e não os 7 dias completos! Se o app me bloquear ou descartar minha semana porque esqueci de gravar áudio na quarta-feira, eu paro de usar.
+- **📋 John — agente BMAD (PM):** Para o ponto 3, propomos duas regras de exceção:
+  - **Exceção E2 (Baixa amostragem diária na semana):** Se o corredor registrar poucos dias na semana (ex.: menos de 3 dias), a API não projeta uma média diária artificial; ela gera o relatório preliminar apoiado prioritariamente na **Lista de Compras declarada** e exibe um aviso de *"Baixa Amostragem Diária"* para a nutricionista orientar o aluno.
+  - **Exceção E3 (Atraso na validação da nutricionista):** Conforme o fluxo da entrevista (*"USER -> API - Valida -> nutri"*), **nenhum relatório técnico é liberado ao aluno sem o aceite da nutricionista**. Enquanto não for revisado, o relatório permanece retido em status `Aguardando Validação`, disparando lembrete interno no Portal Web caso ultrapasse o prazo operacional (ex.: 48h).
+- **📊 Mary — agente BMAD (Analista):** Registrem a **lacuna descoberta nesta rodada (PV03)**: validar com a cliente a inclusão obrigatória de **alergias, intolerâncias e condições clínicas** no cadastro inicial do corredor.
+
+---
+
+### 11 · Rodada 4 – Pergunta do Grupo (Bruno Flores)
+> **🗣️ Bruno Flores (Grupo):** *"Winston (Arquiteto) e Mary (Analista): estamos lidando com dados pessoais (CPF, data de nascimento), hábitos de consumo/orçamento (lista de compras e local de compra) e dados sensíveis de saúde (peso, altura, alimentação). Quais são os Requisitos Não Funcionais essenciais para o MVP em termos de LGPD, segurança no isolamento entre diferentes CNPJs, usabilidade/desempenho da transcrição de voz e conformidade com o Conselho Federal de Nutricionistas (CFN)?"*
+
+### 12 · Rodada 4 – Respostas da Roda (Agentes e Personas Simuladas)
+- **🏗️ Winston — agente BMAD (Arquiteto):** Dados de saúde e hábitos alimentares são **Dados Pessoais Sensíveis (Art. 5º, II e Art. 11 da LGPD)**. Proponho três Requisitos Não Funcionais fundamentais:
+  1. **RNF01 – Privacidade e Sigilo perante o CNPJ (LGPD):** O cadastro inicial exige termo de consentimento explícito. Mais importante: **o gestor da Assessoria (CNPJ - Rodrigo) NÃO pode ter acesso aos detalhes clínicos/alimentares íntimos nem ao orçamento/lista de compras do aluno (CPF - Carlos)**; o CNPJ gerencia apenas o vínculo ativo/inativo do CPF, enquanto o prontuário alimentar detalhado é visível exclusivamente ao próprio aluno e à Nutricionista responsável.
+  2. **RNF02 – Segurança e Isolamento Multi-Tenant (CNPJ ↔ CPF):** Controle de acesso estrito baseado em papéis (*RBAC*): `Corredor (App Mobile)`, `Gestor de Assessoria (Portal CNPJ)` e `Nutricionista (Portal Clínico)`. Uma assessoria jamais pode listar ou acessar CPFs vinculados a outro CNPJ.
+  3. **RNF03 – Desempenho da Transcrição de Voz (*Speech-to-Text*):** O retorno da transcrição do áudio e extração inicial das medidas caseiras deve ocorrer em **até 5 segundos** em rede móvel normal, mantendo a promessa de praticidade.
+- **🎨 Sally — agente BMAD (UX):** Acrescento o **RNF04 – Usabilidade e Baixa Fricção**: o registro de uma refeição por voz no App Mobile deve exigir **no máximo 3 toques/interações**, usando linguagem clara baseada no Guia Alimentar Brasileiro. No Portal Web da Nutricionista, a interface consolidada deve permitir revisar e validar um relatório semanal em **até 5 minutos por aluno**.
+- **🩺 Dra. Camila — persona simulada (Nutricionista):** E eu estabeleço o **RNF05 – Conformidade Regulatória (CFN)**: pela regulamentação do Conselho Federal de Nutricionistas, o algoritmo atua como ferramenta de apoio e triagem baseada no Guia Alimentar para a População Brasileira, mas **todo relatório semanal liberado ao aluno deve exigir validação humana e exibir o nome e número de CRN da nutricionista responsável**.
+
+---
+
+### 13 · Rodada 5 – Pergunta de Verificação Final e Encerramento (Bernardo Behar e Joaquim Behar)
+> **🗣️ Bernardo Behar e Joaquim Behar (Grupo):** *"Antes de encerrarmos a sessão de elicitação, queremos fazer a verificação final com todos os participantes:*
+> *1) Quais informações discutidas aqui foram apenas hipóteses/suposições da mesa e precisam ser validadas com a cliente Belkis na vida real?*
+> *2) Ficou alguma dúvida em aberto, conflito não resolvido ou exceção importante que não exploramos?"*
+
+### 14 · Rodada 5 – Registro de Pendências e Encerramento da Roda
+- **📊 Mary — agente BMAD (Analista):** Consolidando nossa verificação final, separamos rigorosamente os fatos relatados na entrevista das propostas e pendências levantadas nesta sessão:
+
+| Categoria | Descrição Consolidada |
+| :--- | :--- |
+| **Fatos confirmados na entrevista com a cliente Belkis** | • **Modelo B2B2C (Não White-Label):** Marca única *Palpite*, vendida por assinatura para Assessorias de Corrida (CNPJ), onde apenas alunos cadastrados (CPF) têm acesso ao App Mobile.<br>• **Dados de Cadastro e Voz:** Coleta de altura, peso, nascimento, gênero, objetivo, onde compra e lista de compras; registro do que comeu e medidas por voz (*speech-to-text*).<br>• **Base Técnica e Balizador:** Uso do **Guia Alimentar para a População Brasileira** cruzado com o balizador **Quantidade × Compra de Alimentos** e gasto de treino.<br>• **Validação no Portal Web:** Fluxo `Usuário -> API -> Valida -> Nutricionista`; a nutricionista acessa o Portal Web e pode **editar e validar** o relatório semanal.<br>• **Fora do Escopo do MVP:** Integração com Strava, Google Maps e estrutura para exames metabólicos. |
+| **Propostas da sessão (Hipóteses sujeitas a validação)** | • **Confirmação visual pós-áudio (PV04):** Cartões rápidos para o corredor confirmar com 1 toque os alimentos e medidas caseiras transcritos.<br>• **Tratamento de exceções (E1/E2/E3):** Flag `[Item Aproximado]` para pratos regionais; relatório apoiado na Lista de Compras quando houver menos de 3 dias registrados na semana; retenção obrigatória do relatório até validação da nutricionista.<br>• **Privacidade LGPD entre CNPJ e CPF:** Isolamento para que o dono da assessoria gerencie o vínculo do CPF sem visualizar a lista de compras/orçamento ou diário alimentar íntimo do aluno. |
+| **Dúvidas e Conflitos Pendentes para Perguntar à Cliente** | • **PV01 – Vínculo e Custo da Nutricionista:** A nutricionista validadora faz parte da equipe fornecida pelo *Palpite* (inclusa na assinatura B2B) ou é contratada/cadastrada pela Assessoria (CNPJ)?<br>• **PV02 – Entrada do Treino no MVP sem Strava:** Quem informa o volume/gasto calórico semanal no MVP: o próprio corredor no app ou o treinador da assessoria no Portal Web?<br>• **PV03 – Alergias, Intolerâncias e Patologias:** Confirmar a inclusão obrigatória de restrições clínicas e alergias alimentares no cadastro inicial do corredor.<br>• **PV05 – Regras Comerciais da Assinatura e SLA:** Como funcionam as faixas de CPFs ativos por CNPJ e qual o prazo máximo (SLA) para a nutricionista validar os relatórios da semana? |
+
+- **📋 John — agente BMAD (PM):** As sugestões apresentadas pelas personas e agentes durante a conversa permanecem registradas como hipóteses para validação e não substituem a decisão da cliente.
+- **🗣️ Grupo (Encerramento):** Consideramos que a sessão atingiu informações e perspectivas suficientes para esta etapa. Registramos as pendências PV01 a PV05 para validação com a cliente e encerramos a sessão de *Party Mode*.
+
+---
+
+# 7. Anexo B – Reprodução Integral do PRD Produzido pelo Workflow `bmad-prd` (Item 10.6)
+
+Reprodução integral e sem alterações do documento gerado pelo workflow `bmad-prd` em [`_bmad-output/planning-artifacts/prd-palpite/prd.md`](../_bmad-output/planning-artifacts/prd-palpite/prd.md). Os itens marcados com `[ASSUMPTION]` representam inferências ou acréscimos gerados pela IA que foram auditados pelo grupo na **Seção 4 – Análise Crítica do PRD (Item 9.6)** deste relatório (onde cada exemplo foi classificado em *manter como hipótese*, *modificar* ou *descartar*).
+
+---
+
+```yaml
+title: "Product Requirements Document (PRD) – Palpite (MVP)"
+project: "Palpite"
+status: "final"
+created: "2026-11-11"
+updated: "2026-11-11"
+workflow: "bmad-prd"
+language: "pt-br"
+```
+
+### 1. Visão Geral e Propósito do Produto
+O **Palpite** é uma plataforma *FoodTech* (Aplicativo Mobile + Portal Web + API de Análise Nutricional) voltada à orientação alimentar acessível, baseada no perfil de compra, orçamento e rotina do consumidor, utilizando como referencial técnico oficial o **Guia Alimentar para a População Brasileira** (Ministério da Saúde) e tabelas nacionais de composição de alimentos.
+
+Em seu **Produto Mínimo Viável (MVP)**, o sistema opera no modelo **B2B2C por assinatura**, comercializado para **Assessorias de Corrida (CNPJ)**. Os alunos corredores (**CPF**) vinculados a uma assessoria ativa utilizam o aplicativo móvel para registrar seu perfil, sua lista de compras e suas refeições (com suporte a voz / *speech-to-text* em medidas caseiras). A API do Palpite cruza esses dados com o desgaste dos treinos e gera um **relatório e metas semanais preliminares**, os quais são obrigatoriamente revisados, editados quando necessário e validados por uma **Nutricionista** em um Portal Web antes de serem disponibilizados ao corredor.
+
+### 2. Objetivos e Métricas de Sucesso do MVP
+- **Objetivo de Negócio:** Viabilizar a contratação por assinatura B2B por assessorias de corrida de rua, oferecendo acompanhamento nutricional acessível e integrado à rotina dos alunos.
+- **Objetivo do Usuário (Corredor):** Melhorar a alimentação e o rendimento esportivo aproveitando os alimentos que já compra em sua rotina e dentro do seu orçamento, sem necessidade de pesar alimentos.
+- **Objetivo Técnico/Profissional (Nutricionista):** Validar relatórios semanais pré-estruturados com agilidade e respaldo ético (CFN), mitigando a imprecisão de medidas caseiras por meio do balizador de compras da semana/mês.
+- **Métricas de Sucesso Sugeridas `[ASSUMPTION]`:**
+  - Taxa de adesão semanal dos corredores cadastrados (meta: >= 70% de alunos ativos enviando registros semanais).
+  - Tempo médio de revisão e validação do relatório semanal pela nutricionista no Portal Web (meta: <= 5 minutos por aluno).
+  - Retenção mensal das assessorias contratantes (CNPJ).
+
+### 3. Escopo do MVP vs. Fora de Escopo
+
+#### 3.1. Dentro do Escopo (MVP)
+- Cadastro e controle de acesso restrito vinculando **CNPJ (Assessoria)** a **CPFs autorizados (Alunos)** sob a marca única *Palpite* (não *white-label*).
+- Onboarding e Perfil do Corredor no App Mobile (dados antropométricos, nascimento, gênero, objetivo, local de compra, lista de compras e restrições alimentares `[ASSUMPTION]`).
+- Registro alimentar simplificado com suporte a transcrição de voz (*speech-to-text*) em medidas caseiras.
+- Balizamento nutricional cruzando **Quantidade × Compra de Alimentos**, consumo relatado, carga de treino semanal e **Guia Alimentar Brasileiro**.
+- Geração de **Relatório Semanal e Metas Semanais Preliminares** pela API.
+- **Portal Web (Nutricionista e CNPJ):** revisão, edição e validação obrigatória do relatório semanal pela nutricionista antes da liberação ao aluno; gestão de vínculo de alunos pela assessoria.
+
+#### 3.2. Fora do Escopo do MVP (Restrições Explícitas)
+- Customização *white-label* (cores/marcas próprias por assessoria).
+- Integração automática via API com **Strava** e **Google Maps**.
+- Módulo de **exames metabólicos / laboratoriais** e prontuário médico.
+- Venda avulsa aberta ao público geral (B2C direto sem vínculo com CNPJ de assessoria).
+
+### 4. Jornadas de Usuário (User Journeys)
+
+#### UJ-01: Onboarding e Registro Semanal pelo Corredor (Carlos)
+1. **Acesso:** Carlos (CPF previamente autorizado pelo CNPJ da sua assessoria) baixa o app *Palpite* e realiza o primeiro acesso.
+2. **Cadastro de Perfil e Compras:** Informa altura, peso, data de nascimento, gênero, objetivo, onde costuma fazer compras (ex.: atacarejo/feira), sua lista de compras habitual com quantidades e eventuais alergias/restrições `[ASSUMPTION]`.
+3. **Registro por Voz no Dia a Dia:** Após as refeições, Carlos toca no botão de microfone e diz o que comeu em medidas caseiras (ex.: *"duas escumadeiras de arroz, uma concha de feijão, dois ovos e uma banana"*).
+4. **Confirmação Rápida `[ASSUMPTION]`:** O app transcreve o áudio e apresenta cartões visuais com os alimentos e medidas estimadas; Carlos confirma com um toque e informa no fechamento semanal seu volume de treino realizado.
+5. **Recebimento do Relatório Validado:** Ao final do ciclo semanal, após validação da nutricionista, Carlos recebe no app seu relatório comparativo (o que consumiu vs. o que o Guia Brasileiro recomenda para seu perfil/treino) e metas práticas dentro do seu orçamento.
+
+#### UJ-02: Revisão, Edição e Validação no Portal Web (Dra. Camila – Nutricionista)
+1. **Fila de Relatórios:** Dra. Camila acessa o Portal Web e visualiza os relatórios semanais gerados pela API com status `Aguardando Validação`.
+2. **Análise Assistida:** Visualiza o perfil do aluno, a carga de treino da semana, o balizador da Lista de Compras e o comparativo com o Guia Alimentar Brasileiro (incluindo alertas para itens aproximados `[ASSUMPTION]`).
+3. **Edição e Validação:** Ajusta recomendações ou metas semanais se necessário e clica em **Validar Relatório**, vinculando seu CRN e liberando a visualização no app do aluno.
+
+#### UJ-03: Gestão de Alunos Vinculados (Rodrigo – Gestor CNPJ da Assessoria)
+1. **Acesso ao Portal CNPJ:** Rodrigo acessa o Portal Web com a conta da assessoria.
+2. **Gestão de CPFs:** Cadastra novos CPFs de alunos matriculados ou inativa CPFs de alunos desligados/inadimplentes.
+3. **Acompanhamento Geral `[ASSUMPTION]`:** Visualiza indicadores agregados de adesão da turma e eventuais alertas de atenção nutricional emitidos pela nutricionista, sem acessar dados íntimos de orçamento ou prontuário alimentar individual (protegidos pela LGPD).
+
+### 5. Requisitos Funcionais (FRs)
+
+#### Módulo 1: Autenticação, Assinatura B2B e Vínculo CNPJ ↔ CPF
+- **FR-01 (Controle de Acesso Vinculado):** O sistema deve permitir o login no aplicativo móvel apenas para usuários cujo CPF esteja cadastrado e com status `Ativo` sob o CNPJ de uma assessoria de corrida assinante.
+- **FR-02 (Gestão de CPFs pelo CNPJ):** O Portal Web deve permitir que o administrador da assessoria (CNPJ) inclua, consulte e inative CPFs de alunos vinculados à sua assessoria.
+- **FR-03 (Preservação de Histórico do CPF) `[ASSUMPTION]`:** Caso um CPF seja inativado por um CNPJ, seu acesso a novos relatórios deve ser suspenso, mas seu histórico e perfil devem permanecer preservados sob titularidade do usuário para eventual reativação ou migração de assessoria.
+- **FR-04 (Checkout Self-Service de Faturamento B2B via Cartão/Pix) `[ASSUMPTION]`:** O Portal Web deve possuir um módulo financeiro automatizado com cobrança recorrente por faixa de CPFs ativos e emissão automática de nota fiscal. *(Auditado na Seção 4: Modificado pelo grupo).*
+
+#### Módulo 2: Perfil do Consumidor, Compras e Treino
+- **FR-05 (Cadastro de Perfil do Corredor):** O aplicativo deve coletar no cadastro inicial: nome, CPF, data de nascimento, gênero, altura, peso, objetivo nutricional/esportivo e tipo de estabelecimento onde realiza compras.
+- **FR-06 (Cadastro de Alergias e Restrições Clínicas) `[ASSUMPTION]`:** O cadastro inicial do corredor deve incluir campos obrigatórios para declaração de alergias alimentares, intolerâncias (ex.: lactose, glúten) e condições clínicas conhecidas (ex.: diabetes, hipertensão). *(Auditado na Seção 4: Mantido como hipótese para validação).*
+- **FR-07 (Registro de Lista de Compras e Orçamento):** O aplicativo deve permitir que o usuário informe e atualize sua lista de compras de alimentos (itens e quantidades compradas no período) como base do seu hábito e disponibilidade financeira.
+- **FR-08 (Informação de Volume/Gasto de Treino Semanal no MVP) `[ASSUMPTION]`:** Na ausência de integração com o Strava no MVP, o sistema deve permitir o registro manual simplificado da carga de treino semanal (frequência, duração/distância e percepção de esforço) para estimativa do gasto calórico semanal. *(Auditado na Seção 4: Mantido como premissa para validação).*
+
+#### Módulo 3: Registro Alimentar por Voz (*Speech-to-Text*) e Processamento da API
+- **FR-09 (Entrada de Refeições por Voz):** O aplicativo deve disponibilizar captura de áudio com conversão *speech-to-text* para que o usuário relate os alimentos consumidos e respectivas medidas caseiras.
+- **FR-10 (Confirmação Visual de Medidas Caseiras) `[ASSUMPTION]`:** Após a transcrição do áudio, o aplicativo deve exibir os alimentos e medidas caseiras identificados pela IA para confirmação rápida ou edição simples pelo usuário antes do envio à API. *(Auditado na Seção 4: Mantido como hipótese de UX).*
+- **FR-11 (Motor de Comparação com o Guia Alimentar Brasileiro):** A API deve processar os registros da semana, balizados pela quantidade declarada na Lista de Compras e pelo perfil/gasto calórico do usuário, comparando o consumo real com as diretrizes do **Guia Alimentar para a População Brasileira** e tabelas oficiais de nutrientes.
+- **FR-12 (Cálculo de Índice de Pegada Ecológica e Carbono da Cesta de Compras) `[ASSUMPTION]`:** O relatório semanal deve exibir um score numérico de emissão de CO₂ equivalente para cada item da lista de compras do corredor. *(Auditado na Seção 4: Descartado do MVP pelo grupo).*
+
+#### Módulo 4: Relatório Semanal e Validação pela Nutricionista (Portal Web)
+- **FR-13 (Geração do Relatório Semanal Preliminar – "O Palpite"):** Ao final de cada ciclo semanal, a API deve consolidar a análise nutricional e sugerir metas semanais ajustadas à rotina e à lista de compras do aluno, salvando o documento com status `Aguardando Validação`.
+- **FR-14 (Edição e Validação Obrigatória pela Nutricionista):** O Portal Web deve permitir que a nutricionista revise o relatório preliminar, edite qualquer texto, recomendação ou meta semanal e aprove o documento (`Validado`), registrando sua identificação profissional (CRN).
+- **FR-15 (Liberação de Prévia Automática após 24h sem Validação) `[ASSUMPTION]`:** Caso a nutricionista não valide o relatório em até 24 horas após o fechamento da semana, o sistema deve liberar automaticamente a versão preliminar gerada pela IA para o aluno com um aviso de "Prévia não revisada". *(Auditado na Seção 4: Modificado/Rejeitado pelo grupo por violar regra de negócio e CFN).*
+- **FR-16 (Visualização do Relatório e Metas no App):** Após a validação da nutricionista, o aplicativo deve notificar o corredor e exibir o relatório semanal consolidado e as metas da nova semana.
+- **FR-17 (Ranking Gamificado de Nutrição entre Corredores da Assessoria) `[ASSUMPTION]`:** O aplicativo deve exibir um placar semanal comparando a pontuação alimentar de todos os corredores do mesmo CNPJ para incentivar competição saudável. *(Auditado na Seção 4: Descartado pelo grupo).*
+
+### 6. Requisitos Não Funcionais (NFRs)
+- **NFR-01 (Privacidade e Conformidade com a LGPD) `[ASSUMPTION]`:** Dados antropométricos, de saúde, alimentação e orçamento são classificados como dados pessoais sensíveis. O gestor do CNPJ tem acesso restrito ao vínculo cadastral e indicadores gerais, sendo vedado o acesso aos registros alimentares detalhados sem consentimento específico.
+- **NFR-02 (Isolamento de Dados Multi-Tenant):** O sistema deve garantir isolamento lógico estrito entre diferentes CNPJs cadastrados.
+- **NFR-03 (Desempenho do Speech-to-Text) `[ASSUMPTION]`:** A transcrição do áudio de refeição e extração inicial dos itens deve retornar ao usuário em até 5 segundos em condições normais de rede móvel.
+- **NFR-04 (Usabilidade e Baixa Fricção):** O registro diário por voz não deve alterar a rotina do usuário, exigindo no máximo 3 interações na tela principal do aplicativo.
+- **NFR-05 (Conformidade Ética / CFN):** Todo relatório disponibilizado ao usuário final deve conter a identificação da nutricionista responsável pela validação e referenciar o Guia Alimentar para a População Brasileira.

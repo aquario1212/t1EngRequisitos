@@ -10,22 +10,22 @@
 
 ## Sumário
 1. **Requisitos de Negócio**
-   - 1.1. Background `[Mapa Mental – Item 9.5]`
+   - 1.1. Background
    - 1.2. Oportunidades
-   - 1.3. Questões preparadas para a reunião com o cliente `[Item 9.1]` e Métricas de Sucesso
-   - 1.4. Declaração de Visão `[Visão Caroli]`
-   - 1.5. Pressupostos e Dependências `[LGPD, CFN, Guia Alimentar]`
-2. **Escopo e Limitações** `[Propósito / É / Não É / Faz / Não Faz – Item 9.2]`
-   - 2.1. Principais Funcionalidades `[Diagrama e Detalhamento de 5 Casos de Uso – Item 9.4]`
+   - 1.3. Questões preparadas para a reunião com o cliente e Métricas de Sucesso
+   - 1.4. Declaração de Visão
+   - 1.5. Pressupostos e Dependências
+2. **Escopo e Limitações**
+   - 2.1. Principais Funcionalidades
    - 2.2. Escopo Inicial
 3. **Contexto**
-   - 3.1. Perfil dos Stakeholders `[Item 9.3]`
+   - 3.1. Perfil dos Stakeholders
    - 3.2. Considerações sobre a Implantação
 4. **Análise Crítica do PRD e Evidências do BMAD**
-   - 4.1. Análise Crítica do PRD `[Item 9.6]`
-   - 4.2. Evidências da Utilização do BMAD e Rastreabilidade `[Seções 10 e 11]`
-   - Anexo A — Registro da Sessão de Party Mode (Por Rodadas) `[Itens 10.2 a 10.5]`
-   - Anexo B — PRD Completo Gerado pelo BMAD `[Item 10.6]`
+   - 4.1. Análise Crítica do PRD
+   - 4.2. Evidências da Utilização do BMAD e Rastreabilidade
+   - Anexo A — Registro da Sessão de Party Mode (Por Rodadas)
+   - Anexo B — PRD Completo Gerado pelo BMAD
 
 ---
 
@@ -42,7 +42,7 @@
 
 # 1. Requisitos de Negócio
 
-## 1.1. Background `[Mapa Mental – Item 9.5]`
+## 1.1. Background
 O projeto **Palpite** surgiu a partir da pesquisa de mestrado em Gestão de Negócios da cliente **Belkis** (Engenheira de Alimentos) sobre como o perfil de compra de alimentos impacta a saúde e o meio ambiente. Observou-se que muitos consumidores — especialmente de baixa renda ou com orçamento restrito — não possuem uma boa nutrição não apenas por falta de recursos financeiros, mas por desconhecimento sobre os nutrientes do que já compram ou porque listas passadas por nutricionistas costumam ser caras e fora da rotina.
 
 Para o recorte inicial do produto (MVP), a cliente escolheu focar em **corredores de rua** vinculados a **assessorias de corrida**, que muitas vezes treinam sem alimentação adequada. O sistema utiliza o **Guia Alimentar para a População Brasileira** (governo federal) como base técnica, cruzando o perfil da pessoa, sua lista/quantidade de compras e o gasto calórico dos treinos para gerar relatórios semanais validados por uma nutricionista.
@@ -74,9 +74,9 @@ Corredores de rua amadores frequentemente recebem planilhas de treino em platafo
 
 O diferencial do produto está em **não exigir mudanças na rotina** nem compras caras: o aluno relata o que comeu por comando de voz (*speech-to-text*) em medidas caseiras, o sistema usa a **quantidade × lista de compras** como balizador para compensar a falta de precisão das medidas e uma **nutricionista** edita e valida o relatório semanal no Portal Web antes de entregá-lo ao aluno.
 
-## 1.3. Questões preparadas para a reunião com o cliente `[Item 9.1]` e Métricas de Sucesso
+## 1.3. Questões preparadas para a reunião com o cliente e Métricas de Sucesso
 
-### Roteiro de questões para a entrevista (Item 9.1)
+### Roteiro de questões para a entrevista
 **Conjunto de questões preparado antes da entrevista:**
 1. Qual é o problema central que o projeto (*Palpite*) pretende resolver e qual foi a motivação para criá-lo?
 2. Quem são os usuários diretos do sistema e qual é o perfil socioeconômico e de rotina deles?
@@ -93,7 +93,7 @@ O diferencial do produto está em **não exigir mudanças na rotina** nem compra
 ### Métricas de Sucesso
 Ainda não foram acordadas metas numéricas com a cliente na entrevista. Como indicadores a validar com a cliente, o grupo sugere investigar: (a) taxa de adesão semanal dos alunos vinculados no registro de compras e refeições por voz; (b) tempo gasto pela nutricionista para revisar e validar cada relatório semanal no portal; e (c) retenção das assessorias de corrida assinantes (CNPJ).
 
-## 1.4. Declaração de Visão `[Visão Caroli]`
+## 1.4. Declaração de Visão
 
 > **Para** corredores de rua atendidos por assessorias de corrida (com foco em pessoas de rotina corrida e orçamento restrito),  
 > **Cujo** rendimento no treino e saúde são prejudicados pela falta de conhecimento nutricional sobre o que compram e pela dificuldade de seguir dietas caras,  
@@ -102,7 +102,7 @@ Ainda não foram acordadas metas numéricas com a cliente na entrevista. Como in
 > **Diferentemente de** dietas tradicionais desconectadas do orçamento ou aplicativos que exigem pesagem rigorosa sem acompanhamento profissional vinculado à assessoria,  
 > **O nosso produto** oferece orientação nutricional prática, acessível e validada, comercializada por assinatura para o CNPJ das assessorias de corrida.
 
-## 1.5. Pressupostos e Dependências `[LGPD, CFN, Guia Alimentar]`
+## 1.5. Pressupostos e Dependências
 - **LGPD (Lei Geral de Proteção de Dados):** O sistema trata CPF, dados antropométricos (altura, peso, nascimento, gênero), hábitos de compra/orçamento e alimentação. Na sessão do BMAD, estabeleceu-se como premissa para validação que a assessoria (CNPJ) gerencia apenas o vínculo ativo/inativo do CPF, sem acessar os detalhes alimentares e financeiros íntimos do aluno, que ficam restritos ao próprio aluno e à nutricionista.
 - **CFN (Conselho Federal de Nutricionistas):** Conforme relatado pela cliente (*"tem que ter uma nutricionista"* / *"USER -> API - Valida -> nutri"*), o relatório gerado pela API deve ser validado (e editado quando necessário) por uma nutricionista no Portal Web antes de chegar ao aluno.
 - **Guia Alimentar para a População Brasileira:** Dependência da base oficial de alimentação e nutrientes do governo federal para comparação com o perfil do usuário.
@@ -110,7 +110,7 @@ Ainda não foram acordadas metas numéricas com a cliente na entrevista. Como in
 
 ---
 
-# 2. Escopo e Limitações `[Visão do Produto – Item 9.2]`
+# 2. Escopo e Limitações
 
 | Elemento | Descrição |
 | :--- | :--- |
@@ -120,7 +120,7 @@ Ainda não foram acordadas metas numéricas com a cliente na entrevista. Como in
 | **Faz** | Vincula CPFs de alunos ao CNPJ da assessoria; coleta perfil (altura, peso, nascimento, gênero, objetivo, onde compra e lista de compras); registra alimentação por voz (*speech-to-text*); compara consumo com o Guia Brasileiro usando a compra como balizador; gera relatório e metas semanais que a nutricionista edita e valida no portal. |
 | **Não faz** | **Fora do escopo do MVP:** não realiza integração com **Strava** nem **Google Maps**; não possui estrutura para **exames metabólicos/médicos**; não exige pesar alimentos nem altera a rotina do usuário. |
 
-## 2.1. Principais Funcionalidades `[Diagrama de Casos de Uso – Item 9.4]`
+## 2.1. Principais Funcionalidades
 - **Controle de acesso CNPJ ↔ CPF:** Vincular e limitar o acesso ao aplicativo apenas aos alunos (CPFs) cadastrados por uma assessoria de corrida assinante (CNPJ).
 - **Cadastro de perfil e lista de compras:** Coletar altura, peso, data de nascimento, gênero, objetivo, onde compra e a lista/quantidade de compras de alimentos.
 - **Registro alimentar por voz e treino:** Permitir que o corredor informe o que comeu e as medidas caseiras por áudio (*speech-to-text*), além das informações semanais de treino/gasto calórico.
@@ -148,7 +148,7 @@ flowchart LR
     Nutri --- UC04
 ```
 
-### Detalhamento dos 5 Casos de Uso Selecionados (Item 9.4)
+### Detalhamento dos Casos de Uso
 
 #### UC01 — Gerenciar vínculo de alunos (CNPJ ↔ CPF)
 - **Nome:** UC01 — Gerenciar vínculo de alunos (CNPJ ↔ CPF)
@@ -217,7 +217,7 @@ Ficam **fora do escopo inicial (MVP)**: integração com Strava e Google Maps, e
 
 # 3. Contexto
 
-## 3.1. Perfil dos Stakeholders `[Item 9.3]`
+## 3.1. Perfil dos Stakeholders
 
 A tabela abaixo apresenta os stakeholders diretos e indiretos do projeto, contemplando seu **papel**, **relação com o sistema**, **principais interesses/necessidades (valores e expectativas)**, **funcionalidades de interesse** e **restrições**:
 
@@ -240,7 +240,7 @@ Para a implantação do MVP, é necessário estruturar a base de dados do Guia A
 
 # 4. Análise Crítica do PRD e Evidências do BMAD
 
-## 4.1. Análise Crítica do PRD `[Item 9.6]`
+## 4.1. Análise Crítica do PRD
 Após a sessão de elicitação, o grupo executou o workflow `bmad-prd` (reproduzido integralmente no **Anexo B**). Como o fato de uma informação constar no PRD gerado pelo BMAD não significa que foi validada pela cliente, o grupo analisou criticamente os requisitos acrescentados pela IA (`[ASSUMPTION]`):
 
 | Exemplo Acrescentado pelo BMAD no PRD | Decisão do Grupo | Justificativa |
@@ -253,14 +253,14 @@ Após a sessão de elicitação, o grupo executou o workflow `bmad-prd` (reprodu
 | **FR-12 — Cálculo de índice de pegada de carbono (CO₂) por item da lista de compras no relatório semanal:** adicionado pelo BMAD a partir da menção ao mestrado da cliente. | **Descartar (do MVP)** | **Justificativa:** Embora o impacto ambiental tenha sido mencionado no contexto acadêmico inicial, a cliente delimitou explicitamente na entrevista que *"inicialmente, no MVP, a ideia é pegar treino e nutrição"* para assessorias de corrida. |
 | **FR-17 — Ranking gamificado de nutrição entre corredores da mesma assessoria:** placar comparativo sugerido pela IA. | **Descartar** | **Justificativa:** Nunca foi solicitado pela cliente e contraria o propósito inclusivo/foco baixa renda do projeto, pois exporia desigualdades socioeconômicas de compra entre os alunos da assessoria. |
 
-## 4.2. Evidências da Utilização do BMAD e Rastreabilidade `[Seções 10 e 11]`
+## 4.2. Evidências da Utilização do BMAD e Rastreabilidade
 
-1. **Identificação do ambiente utilizado (Item 10.1):** Google Antigravity IDE integrado ao repositório do grupo, executando o **BMAD Method `v6.12.4`** (módulos `core` e `bmm` configurados em `pt-br` em `_bmad/config.toml`). Foram utilizados os recursos `bmad-help`, `bmad-customize`, `bmad-party-mode` e `bmad-prd`.
-2. **Composição da sessão e incorporação de personas (Item 10.2 e Seção 5):**
+1. **Identificação do ambiente utilizado:** Google Antigravity IDE integrado ao repositório do grupo, executando o **BMAD Method `v6.12.4`** (módulos `core` e `bmm` configurados em `pt-br` em `_bmad/config.toml`). Foram utilizados os recursos `bmad-help`, `bmad-customize`, `bmad-party-mode` e `bmad-prd`.
+2. **Composição da sessão e incorporação de personas:**
    - **Diferenciação e incorporação:** Os **agentes do BMAD** (`bmad-agent-analyst`, `bmad-agent-pm`, `bmad-agent-ux-designer`, `bmad-agent-architect`, `bmad-agent-dev`) possuem papéis próprios do método. Já as **personas de stakeholders simulados** (`belkis-cliente`, `camila-nutri`, `carlos-corredor`, `rodrigo-assessoria`) foram criadas e incorporadas ao ambiente pelo grupo por meio do arquivo de customização `_bmad/custom/bmad-party-mode.toml` (grupo `palpite-elicitacao`), validado via script `resolve_party.py`.
    - **Composição inicial vs. alterações e justificativa:** O BMAD sugeriu inicialmente os 5 agentes nativos + 4 personas (turno `02` do Anexo A). O grupo analisou criticamente a proposta (turno `03` do Anexo A) e realizou três decisões: (a) **excluiu a desenvolvedora Amelia (`bmad-agent-dev`)**, pois discussões de código e testes unitários eram prematuras na elicitação de requisitos; (b) **refinou a persona do corredor Carlos** para unir o vínculo com assessoria de corrida à restrição de orçamento/compras em atacarejo; e (c) **justificou a não inclusão de persona de Médico**, visto que exames metabólicos foram excluídos do MVP pela cliente.
-3. **Registro do Party Mode, Intervenções do Grupo e Encerramento (Itens 10.3, 10.4 e 10.5):** A transcrição completa consta no **Anexo A** (e no arquivo de memória `_bmad-output/party-mode/memories/palpite-elicitacao/.memlog.md`). As intervenções ativas dos alunos estão identificadas nos turnos **`05` (Vinicius Faraco)**, **`07` (Gustavo Fernandes)**, **`09` (Eduardo Lopes)**, **`11` (Bruno Flores)** e **`13` (Bernardo Behar e Joaquim Behar — verificação final de encerramento)**.
-4. **Coerência e Rastreabilidade das Informações (Seção 11):**
+3. **Registro do Party Mode, Intervenções do Grupo e Encerramento:** A transcrição completa consta no **Anexo A** (e no arquivo de memória `_bmad-output/party-mode/memories/palpite-elicitacao/.memlog.md`). As intervenções ativas dos alunos estão identificadas nos turnos **`05` (Vinicius Faraco)**, **`07` (Gustavo Fernandes)**, **`09` (Eduardo Lopes)**, **`11` (Bruno Flores)** e **`13` (Bernardo Behar e Joaquim Behar — verificação final de encerramento)**.
+4. **Coerência e Rastreabilidade das Informações:**
    - **Informações fornecidas pela cliente na entrevista:** nome *Palpite*; foco em perfil de compra, baixa renda, treino e nutrição; venda por assinatura para CNPJ de assessorias de corrida; não é *white-label* (acesso liga CNPJ a CPF); cadastro com altura, peso, nascimento, gênero, objetivo, onde compra e lista de compra; uso de *speech-to-text*; base no Guia Alimentar Brasileiro; balizador Quantidade × Compra de alimentos; validação e edição do relatório semanal por nutricionista no Portal Web; Strava, Maps e exames metabólicos fora do MVP.
    - **Informações surgidas na discussão com agentes/personas (Party Mode):** lacuna de alergias/intolerâncias no cadastro inicial (apontada pela persona Dra. Camila); conflito sobre quem custeia a nutricionista (apontado pela persona Rodrigo); confirmação visual rápida pós-áudio e relatório apoiado na lista de compras quando houver menos de 3 dias registrados na semana.
    - **Interpretações realizadas pelo próprio grupo:** preservação do histórico do CPF quando desvinculado de um CNPJ; sigilo dos dados alimentares e financeiros do aluno perante o gestor da assessoria (LGPD); retenção obrigatória do relatório até validação da nutricionista (CFN).
@@ -273,7 +273,7 @@ Após a sessão de elicitação, o grupo executou o workflow `bmad-prd` (reprodu
 
 Registro do diálogo conduzido na sala `palpite-elicitacao`. **Mary**, **John**, **Sally** e **Winston** são agentes do método BMAD; **Belkis**, **Dra. Camila**, **Carlos** e **Rodrigo** são personas simuladas para apoiar a investigação (suas falas não são decisões confirmadas da cliente real).
 
-### 01 · Grupo (Solicitação de Proposta de Participantes – Etapa 5)
+### 01 · Grupo (Solicitação de Proposta de Participantes)
 Analise o caso apresentado e proponha os agentes e/ou personas que deveriam participar de uma sessão de elicitação de requisitos. Para cada participante, indique seu papel, interesses relacionados ao sistema e contribuição esperada. Não inicie a elicitação antes que o grupo analise a proposta.
 
 ### 02 · Proposta Inicial de Composição (BMAD)

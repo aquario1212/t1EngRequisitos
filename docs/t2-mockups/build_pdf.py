@@ -1,7 +1,7 @@
 """Gera docs/T2-SRS-Palpite.pdf a partir do Markdown (Markdown -> HTML -> Chrome headless, mesmo processo do PDF do T1).
 
 Uso (na raiz do repo): python3 docs/t2-mockups/build_pdf.py
-Requer: pip install markdown; Google Chrome instalado.
+Requer: pip install markdown pypdf; Google Chrome instalado.
 """
 import pathlib, subprocess, sys, tempfile
 import markdown
@@ -38,4 +38,10 @@ with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="ut
 subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                 "--allow-file-access-from-files", f"--print-to-pdf={OUT}", pathlib.Path(f.name).as_uri()],
                check=True, capture_output=True)
+
+# Anexa o protótipo funcional dentro do PDF (o Moodle só aceita um .pdf).
+from pypdf import PdfReader, PdfWriter
+w = PdfWriter(clone_from=PdfReader(OUT))
+w.add_attachment("Palpite-prototipo.html", (DOCS / "t2-prototipo" / "index.html").read_bytes())
+w.write(OUT)
 print("PDF gerado:", OUT)

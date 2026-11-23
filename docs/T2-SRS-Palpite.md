@@ -635,7 +635,7 @@ No lugar de um protótipo estático, o grupo construiu um **protótipo funcional
 
 ## 6.1 Como abrir
 
-1. Abra `docs/t2-prototipo/index.html` com dois cliques (Chrome, Edge, Firefox ou Safari).
+1. O protótipo vai **anexado a este PDF**, no arquivo `Palpite-prototipo.html`. Para abri-lo, use o painel de anexos (ícone de clipe) do Adobe Acrobat Reader ou a barra lateral do Preview, no Mac. Salve o anexo e abra-o com dois cliques no Chrome, Edge, Firefox ou Safari. O mesmo arquivo está no repositório do grupo, em `docs/t2-prototipo/index.html`.
 2. Escolha o perfil na barra superior: **Corredor (app)**, **Nutricionista (portal)** ou **Assessoria (portal)**. O app do corredor aparece em uma moldura de celular; os portais, em uma janela de navegador.
 3. O painel à direita mostra a User Story da tela atual e os cenários BDD que podem ser testados nela.
 4. **Reiniciar dados** volta aos dados de exemplo.

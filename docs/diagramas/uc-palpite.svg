@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 612" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111827">
+<defs><marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#4b5563" stroke-width="1.4"/></marker></defs>
+<rect x="215" y="8" width="410" height="596" fill="#fff" stroke="#4b5563" stroke-width="1.4"/>
+<text x="420.0" y="34" text-anchor="middle" font-size="16" font-weight="bold">Palpite</text>
+<line x1="119" y1="94" x2="245" y2="70" stroke="#4b5563" stroke-width="1.4" />
+<line x1="119" y1="94" x2="245" y2="118" stroke="#4b5563" stroke-width="1.4" />
+<line x1="119" y1="332" x2="245" y2="172" stroke="#4b5563" stroke-width="1.4" />
+<line x1="119" y1="332" x2="245" y2="220" stroke="#4b5563" stroke-width="1.4" />
+<line x1="119" y1="332" x2="245" y2="268" stroke="#4b5563" stroke-width="1.4" />
+<line x1="119" y1="332" x2="245" y2="316" stroke="#4b5563" stroke-width="1.4" />
+<line x1="119" y1="332" x2="245" y2="566" stroke="#4b5563" stroke-width="1.4" />
+<line x1="736" y1="452" x2="595" y2="378" stroke="#4b5563" stroke-width="1.4" />
+<line x1="736" y1="452" x2="595" y2="450" stroke="#4b5563" stroke-width="1.4" />
+<line x1="736" y1="452" x2="595" y2="498" stroke="#4b5563" stroke-width="1.4" />
+<line x1="595" y1="268" x2="660" y2="268" stroke="#4b5563" stroke-width="1.4" />
+<rect x="660" y="244" width="170" height="48" rx="6" fill="#f8fafc" stroke="#4b5563" stroke-width="1.4"/>
+<text x="745.0" y="263" text-anchor="middle" font-size="12.5">«serviço externo»</text>
+<text x="745.0" y="281" text-anchor="middle" font-size="12.5">Transcrição de voz</text>
+<ellipse cx="420" cy="70" rx="175" ry="18" fill="#f8fafc" stroke="#4b5563" stroke-width="1.4"/>
+<text x="420" y="74.5" text-anchor="middle">UC01: Vincular aluno à assessoria</text>
+<ellipse cx="420" cy="118" rx="175" ry="18" fill="#f8fafc" stroke="#4b5563" stroke-width="1.4"/>
+<text x="420" y="122.5" text-anchor="middle">UC02: Inativar vínculo do aluno</text>
+<ellipse cx="420" cy="172" rx="175" ry="18" fill="#f8fafc" stroke="#4b5563" stroke-width="1.4"/>
+<text x="420" y="176.5" text-anchor="middle">UC03: Cadastrar perfil</text>
+<ellipse cx="420" cy="220" rx="175" ry="18" fill="#f8fafc" stroke="#4b5563" stroke-width="1.4"/>
+<text x="420" y="224.5" text-anchor="middle">UC04: Cadastrar lista de compras</text>
+<ellipse cx="420" cy="268" rx="175" ry="18" fill="#f8fafc" stroke="#4b5563" stroke-width="1.4"/>
+<text x="420" y="272.5" text-anchor="middle">UC05: Registrar refeição por voz</text>
+<ellipse cx="420" cy="316" rx="175" ry="18" fill="#f8fafc" stroke="#4b5563" stroke-width="1.4"/>
+<text x="420" y="320.5" text-anchor="middle">UC06: Informar treino semanal</text>
+<ellipse cx="420" cy="378" rx="175" ry="18" fill="#f8fafc" stroke="#4b5563" stroke-width="1.4"/>
+<text x="420" y="382.5" text-anchor="middle">UC07: Revisar relatório semanal</text>
+<ellipse cx="420" cy="450" rx="175" ry="18" fill="#f8fafc" stroke="#4b5563" stroke-width="1.4"/>
+<text x="420" y="454.5" text-anchor="middle">UC08: Editar metas semanais</text>
+<ellipse cx="420" cy="498" rx="175" ry="18" fill="#f8fafc" stroke="#4b5563" stroke-width="1.4"/>
+<text x="420" y="502.5" text-anchor="middle">UC09: Validar relatório semanal</text>
+<ellipse cx="420" cy="566" rx="175" ry="18" fill="#f8fafc" stroke="#4b5563" stroke-width="1.4"/>
+<text x="420" y="570.5" text-anchor="middle">UC10: Consultar relatório semanal</text>
+<line x1="420" y1="432" x2="420" y2="396" stroke="#4b5563" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#seta)"/>
+<text x="428" y="418.0" font-size="12">«extend»</text>
+<circle cx="95" cy="72" r="10" fill="#fff" stroke="#4b5563" stroke-width="1.4"/><line x1="95" y1="82" x2="95" y2="116" stroke="#4b5563" stroke-width="1.4" fill="none"/><line x1="71" y1="94" x2="119" y2="94" stroke="#4b5563" stroke-width="1.4" fill="none"/><polyline points="79,140 95,116 111,140" stroke="#4b5563" stroke-width="1.4" fill="none"/><text x="95" y="160" text-anchor="middle" font-size="13">Assessoria (CNPJ)</text>
+<circle cx="95" cy="310" r="10" fill="#fff" stroke="#4b5563" stroke-width="1.4"/><line x1="95" y1="320" x2="95" y2="354" stroke="#4b5563" stroke-width="1.4" fill="none"/><line x1="71" y1="332" x2="119" y2="332" stroke="#4b5563" stroke-width="1.4" fill="none"/><polyline points="79,378 95,354 111,378" stroke="#4b5563" stroke-width="1.4" fill="none"/><text x="95" y="398" text-anchor="middle" font-size="13">Corredor (CPF)</text>
+<circle cx="760" cy="430" r="10" fill="#fff" stroke="#4b5563" stroke-width="1.4"/><line x1="760" y1="440" x2="760" y2="474" stroke="#4b5563" stroke-width="1.4" fill="none"/><line x1="736" y1="452" x2="784" y2="452" stroke="#4b5563" stroke-width="1.4" fill="none"/><polyline points="744,498 760,474 776,498" stroke="#4b5563" stroke-width="1.4" fill="none"/><text x="760" y="518" text-anchor="middle" font-size="13">Nutricionista</text>
+</svg>

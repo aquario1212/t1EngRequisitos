@@ -20,15 +20,15 @@
 | &nbsp;&nbsp; 1.5. Pressupostos e Dependências | 4 |
 | **2. Escopo e Limitações** | 4 |
 | &nbsp;&nbsp; 2.1. Principais Funcionalidades | 5 |
-| &nbsp;&nbsp; 2.2. Escopo Inicial | 8 |
-| **3. Contexto** | 9 |
-| &nbsp;&nbsp; 3.1. Perfil dos Stakeholders | 9 |
-| &nbsp;&nbsp; 3.2. Considerações sobre a Implantação | 10 |
-| **4. Análise Crítica do PRD e Evidências do BMAD** | 10 |
-| &nbsp;&nbsp; 4.1. Análise Crítica do PRD | 10 |
-| &nbsp;&nbsp; 4.2. Evidências da Utilização do BMAD e Rastreabilidade | 11 |
-| **Anexo A — Registro da Sessão de Party Mode (Organizada por Rodadas)** | 13 |
-| **Anexo B — PRD Completo Gerado pelo BMAD** | 18 |
+| &nbsp;&nbsp; 2.2. Escopo Inicial | 10 |
+| **3. Contexto** | 10 |
+| &nbsp;&nbsp; 3.1. Perfil dos Stakeholders | 10 |
+| &nbsp;&nbsp; 3.2. Considerações sobre a Implantação | 12 |
+| **4. Análise Crítica do PRD e Evidências do BMAD** | 12 |
+| &nbsp;&nbsp; 4.1. Análise Crítica do PRD | 12 |
+| &nbsp;&nbsp; 4.2. Evidências da Utilização do BMAD e Rastreabilidade | 14 |
+| **Anexo A — Registro da Sessão de Party Mode (Organizada por Rodadas)** | 16 |
+| **Anexo B — PRD Completo Gerado pelo BMAD** | 21 |
 
 ---
 
@@ -40,6 +40,7 @@
 | Gustavo Fernandes, Vinicius Faraco | 11/11/2026 | Configuração do BMAD, condução do Party Mode e geração/análise do PRD | 0.2 |
 | Eduardo Lopes, Vinicius Faraco | 11/11/2026 | Modelagem (Diagrama e Casos de Uso, Mapa Mental, Visão e Stakeholders) | 0.3 |
 | Eduardo Lopes, Gustavo Fernandes, Vinicius Faraco | 11/11/2026 | Revisão geral e consolidação do documento final | 1.0 |
+| Gustavo Fernandes | 23/11/2026 | Casos de uso com uma ação cada (UC01–UC10): diagrama, eventos, detalhamentos e rastreabilidade | 1.1 |
 
 ---
 
@@ -143,25 +144,36 @@ Ainda não foram acordadas metas numéricas com a cliente na entrevista. Como in
 
 ```mermaid
 flowchart LR
-    Assessoria(["Gestor Assessoria (CNPJ)"])
-    Corredor(["Corredor / Aluno (CPF)"])
+    Assessoria(["Assessoria (CNPJ)"])
+    Corredor(["Corredor (CPF)"])
     Nutri(["Nutricionista"])
-    Voz["Serviço de transcrição de voz"]
+    Voz["«serviço externo» Transcrição de voz"]
 
-    subgraph Palpite ["Palpite (App Mobile + Portal Web)"]
-        UC01(["UC01: Gerenciar vínculo de alunos (CNPJ ↔ CPF)"])
-        UC02(["UC02: Cadastrar perfil e lista de compras"])
-        UC03(["UC03: Registrar alimentação por voz e treino"])
-        UC04(["UC04: Revisar, editar e validar relatório semanal"])
-        UC05(["UC05: Consultar relatório semanal e metas"])
+    subgraph Palpite ["Palpite"]
+        UC01(["UC01: Vincular aluno à assessoria"])
+        UC02(["UC02: Inativar vínculo do aluno"])
+        UC03(["UC03: Cadastrar perfil"])
+        UC04(["UC04: Cadastrar lista de compras"])
+        UC05(["UC05: Registrar refeição por voz"])
+        UC06(["UC06: Informar treino semanal"])
+        UC07(["UC07: Revisar relatório semanal"])
+        UC08(["UC08: Editar metas semanais"])
+        UC09(["UC09: Validar relatório semanal"])
+        UC10(["UC10: Consultar relatório semanal"])
     end
 
     Assessoria --- UC01
-    Corredor --- UC02
+    Assessoria --- UC02
     Corredor --- UC03
+    Corredor --- UC04
     Corredor --- UC05
-    Nutri --- UC04
-    Voz --- UC03
+    Corredor --- UC06
+    Corredor --- UC10
+    Voz --- UC05
+    Nutri --- UC07
+    Nutri --- UC08
+    Nutri --- UC09
+    UC08 -.->|«extend»| UC07
 ```
 
 ### Diagrama de Contexto de Trabalho
@@ -180,68 +192,112 @@ flowchart LR
 
 | Evento | Origem | Entrada para o Palpite | Saída do Palpite | Caso de uso |
 | :--- | :--- | :--- | :--- | :--- |
-| Assessoria inclui ou inativa um aluno | Gestor da assessoria | CPF e operação solicitada | Status do vínculo ou erro de cadastro | UC01 |
-| Corredor cadastra ou atualiza seu perfil e compras | Corredor | Dados de perfil, itens e quantidades | Confirmação de registro ou pedido de correção | UC02 |
-| Corredor registra uma refeição por voz | Corredor e serviço de transcrição | Áudio do corredor e texto devolvido pelo serviço | Áudio enviado ao serviço e registro salvo ou solicitação de nova gravação | UC03 |
-| Dados de treino da semana são informados | Corredor ou treinador (PV02) | Carga semanal de treino | Registro disponível para análise semanal | UC03 |
-| Semana é encerrada e o relatório é revisado | Ciclo semanal e nutricionista | Registros da semana, ajustes e decisão da nutricionista | Relatório preliminar para revisão e relatório liberado após validação | UC04 |
-| Corredor consulta o relatório da semana | Corredor | Semana selecionada | Relatório e metas validados ou status de espera | UC05 |
+| Assessoria inclui um aluno | Gestor da assessoria | CPF do aluno | Vínculo ativo ou erro de cadastro | UC01 |
+| Assessoria inativa um aluno | Gestor da assessoria | CPF do aluno vinculado | Vínculo inativo e acesso suspenso | UC02 |
+| Corredor cadastra ou atualiza seu perfil | Corredor | Dados de perfil | Confirmação de registro ou pedido de correção | UC03 |
+| Corredor cadastra ou atualiza sua lista de compras | Corredor | Itens e quantidades | Confirmação de registro ou pedido de correção | UC04 |
+| Corredor registra uma refeição por voz | Corredor e serviço de transcrição | Áudio do corredor e texto devolvido pelo serviço | Registro salvo ou solicitação de nova gravação | UC05 |
+| Dados de treino da semana são informados | Corredor ou treinador (PV02) | Carga semanal de treino | Registro disponível para análise semanal | UC06 |
+| Semana é encerrada e o relatório é revisado | Ciclo semanal e nutricionista | Registros da semana | Relatório preliminar para revisão | UC07 |
+| Nutricionista ajusta as metas da semana | Nutricionista | Metas e recomendações editadas | Relatório com metas atualizadas | UC08 |
+| Nutricionista valida o relatório | Nutricionista | Decisão de validação | Relatório liberado no app | UC09 |
+| Corredor consulta o relatório da semana | Corredor | Semana selecionada | Relatório e metas validados ou status de espera | UC10 |
 
 ### Detalhamento dos Casos de Uso
 
-#### UC01 — Gerenciar vínculo de alunos (CNPJ ↔ CPF)
-- **Nome:** UC01 — Gerenciar vínculo de alunos (CNPJ ↔ CPF)
-- **Objetivo:** Permitir que a assessoria de corrida (CNPJ) cadastre, autorize ou inative os CPFs dos alunos que têm acesso ao aplicativo.
+#### UC01 — Vincular aluno à assessoria
+- **Nome:** UC01 — Vincular aluno à assessoria
+- **Objetivo:** Permitir que a assessoria (CNPJ) libere o acesso de um aluno (CPF) ao aplicativo.
 - **Atores envolvidos:** Gestor da assessoria de corrida (CNPJ).
 - **Pré-condições:** Assessoria com assinatura ativa e gestor autenticado no Portal Web.
-- **Fluxo principal:** O gestor acessa o Portal Web, informa os dados/CPF dos alunos da assessoria e ativa o vínculo; o sistema valida o CPF, registra a associação ao CNPJ e libera o acesso do aluno no aplicativo móvel.
-- **Fluxos alternativos e/ou de exceção:**
-  - *Alternativo (Inativação de aluno):* Se o aluno sair da assessoria ou ficar inadimplente, o gestor inativa o vínculo do CPF; o sistema suspende o acesso a novos relatórios, preservando o histórico do titular (hipótese discutida no BMAD).
-  - *Exceção (CPF inválido ou duplicado):* Se o CPF informado for inválido ou já estiver ativo no CNPJ, o sistema impede o cadastro e informa o erro.
-- **Pós-condições:** Vínculo CNPJ ↔ CPF registrado e permissão de acesso atualizada.
+- **Fluxo principal:** O gestor informa o CPF do aluno e ativa o vínculo; o sistema valida o CPF, associa-o ao CNPJ e libera o acesso do aluno no aplicativo móvel.
+- **Fluxos alternativos e/ou de exceção:** *Exceção (CPF inválido ou duplicado):* se o CPF for inválido ou já estiver ativo no CNPJ, o sistema impede o cadastro e informa o erro.
+- **Pós-condições:** Vínculo CNPJ ↔ CPF ativo e acesso do aluno liberado.
 
-#### UC02 — Cadastrar perfil e lista de compras
-- **Nome:** UC02 — Cadastrar perfil e lista de compras
-- **Objetivo:** Coletar os dados pessoais, antropométricos, hábitos de compra e a lista/quantidade de compras de alimentos do corredor.
+#### UC02 — Inativar vínculo do aluno
+- **Nome:** UC02 — Inativar vínculo do aluno
+- **Objetivo:** Permitir que a assessoria suspenda o acesso de um aluno que saiu da assessoria ou ficou inadimplente.
+- **Atores envolvidos:** Gestor da assessoria de corrida (CNPJ).
+- **Pré-condições:** Gestor autenticado no Portal Web e CPF com vínculo ativo (UC01).
+- **Fluxo principal:** O gestor seleciona o aluno e inativa o vínculo; o sistema suspende o acesso a novos relatórios e preserva o histórico do titular (hipótese discutida no BMAD).
+- **Fluxos alternativos e/ou de exceção:** Não identificados na elicitação do T1.
+- **Pós-condições:** Vínculo inativo, acesso a novos relatórios suspenso e histórico preservado.
+
+#### UC03 — Cadastrar perfil
+- **Nome:** UC03 — Cadastrar perfil
+- **Objetivo:** Coletar os dados pessoais, antropométricos e os hábitos de compra do corredor.
 - **Atores envolvidos:** Corredor / Aluno (CPF).
-- **Pré-condições:** CPF previamente vinculado e ativo em uma assessoria assinante (UC01).
-- **Fluxo principal:** O corredor realiza login no aplicativo móvel e informa altura, peso, data de nascimento, gênero, objetivo, onde costuma comprar e sua lista de compras de alimentos com quantidades (além de eventuais alergias/restrições, hipótese levantada no BMAD para validação). O sistema valida e salva os dados como balizador semanal.
-- **Fluxos alternativos e/ou de exceção:**
-  - *Alternativo (Atualização semanal da lista):* Em semanas seguintes, o corredor reaproveita a lista anterior e edita apenas os itens/quantidades que mudaram.
-  - *Exceção (Campos obrigatórios ausentes ou inválidos):* Se faltar informação essencial (como peso, altura ou lista de compras), o sistema solicita o preenchimento antes de concluir.
-- **Pós-condições:** Perfil do consumidor e lista de compras armazenados para o cálculo nutricional.
+- **Pré-condições:** CPF vinculado e ativo em uma assessoria assinante (UC01).
+- **Fluxo principal:** O corredor faz login no aplicativo e informa altura, peso, data de nascimento, gênero, objetivo e onde costuma comprar (além de eventuais alergias/restrições, hipótese PV03); o sistema valida e salva o perfil.
+- **Fluxos alternativos e/ou de exceção:** *Exceção (Campos obrigatórios ausentes ou inválidos):* se faltar informação essencial (como peso ou altura), o sistema solicita o preenchimento antes de concluir.
+- **Pós-condições:** Perfil do consumidor armazenado para o cálculo nutricional.
 
-#### UC03 — Registrar alimentação por voz e treino
-- **Nome:** UC03 — Registrar alimentação por voz e treino
-- **Objetivo:** Permitir que o corredor registre rapidamente o que comeu (em medidas caseiras) por comando de voz (*speech-to-text*) e informe sua rotina semanal de treino sem alterar sua rotina.
-- **Atores envolvidos:** Corredor / Aluno (CPF) e serviço de *Speech-to-Text*.
-- **Pré-condições:** Corredor autenticado no app com perfil e lista de compras cadastrados (UC02).
-- **Fluxo principal:** O corredor aciona a gravação de voz no app e fala o que consumiu e as medidas caseiras; o serviço de *speech-to-text* devolve a transcrição e o Palpite identifica os alimentos. O corredor confirma os itens (hipótese PV04). Para este fluxo, considera-se que o corredor informa a carga semanal de treino (hipótese PV02). O sistema salva os registros.
+#### UC04 — Cadastrar lista de compras
+- **Nome:** UC04 — Cadastrar lista de compras
+- **Objetivo:** Registrar os alimentos comprados e suas quantidades, usados como balizador semanal.
+- **Atores envolvidos:** Corredor / Aluno (CPF).
+- **Pré-condições:** Corredor autenticado e com perfil cadastrado (UC03).
+- **Fluxo principal:** O corredor informa os itens da sua lista de compras com as quantidades; o sistema valida e salva a lista como balizador da semana.
 - **Fluxos alternativos e/ou de exceção:**
-  - *Alternativo (Correção rápida pós-áudio):* Caso algum item transcrito esteja incorreto, o usuário ajusta o item ou regrava antes de salvar.
-  - *Exceção (Áudio incompreensível ou alimento não catalogado):* Se a transcrição falhar por ruído, o sistema solicita nova gravação. Para pratos regionais ou compostos sem correspondência na base, o BMAD propôs classificar o item pela categoria alimentar e sinalizá-lo para revisão da nutricionista. Esse tratamento ainda requer validação.
-- **Pós-condições:** Consumo alimentar e dados de treino da semana registrados para análise da API.
+  - *Alternativo (Atualização semanal da lista):* nas semanas seguintes, o corredor reaproveita a lista anterior e edita apenas os itens/quantidades que mudaram.
+  - *Exceção (Lista ausente):* se a lista não for informada, o sistema solicita o preenchimento antes de concluir.
+- **Pós-condições:** Lista de compras armazenada para o cálculo nutricional.
 
-#### UC04 — Revisar, editar e validar relatório semanal
-- **Nome:** UC04 — Revisar, editar e validar relatório semanal
-- **Objetivo:** Processar o relatório preliminar pela API e permitir que a nutricionista revise, edite e valide o relatório e as metas semanais no Portal Web.
+#### UC05 — Registrar refeição por voz
+- **Nome:** UC05 — Registrar refeição por voz
+- **Objetivo:** Permitir que o corredor registre o que comeu, em medidas caseiras, por comando de voz (*speech-to-text*), sem alterar sua rotina.
+- **Atores envolvidos:** Corredor / Aluno (CPF) e «serviço externo» de transcrição de voz.
+- **Pré-condições:** Corredor autenticado e com perfil e lista de compras cadastrados (UC03 e UC04).
+- **Fluxo principal:** O corredor grava o áudio da refeição; o serviço de *speech-to-text* devolve a transcrição; o Palpite identifica os alimentos e o corredor confirma os itens (hipótese PV04); o sistema salva o registro.
+- **Fluxos alternativos e/ou de exceção:**
+  - *Alternativo (Correção rápida pós-áudio):* se algum item transcrito estiver incorreto, o corredor ajusta o item ou regrava antes de salvar.
+  - *Exceção (Áudio incompreensível ou alimento não catalogado):* se a transcrição falhar por ruído, o sistema solicita nova gravação. Para pratos sem correspondência na base, o BMAD propôs classificar o item pela categoria alimentar e sinalizá-lo para a nutricionista; esse tratamento ainda requer validação.
+- **Pós-condições:** Refeição registrada para a análise semanal.
+
+#### UC06 — Informar treino semanal
+- **Nome:** UC06 — Informar treino semanal
+- **Objetivo:** Registrar a carga semanal de treino usada no cálculo do gasto calórico, já que o Strava está fora do MVP.
+- **Atores envolvidos:** Corredor / Aluno (CPF). Se o dado será informado pelo corredor ou pelo treinador ainda está em validação (PV02).
+- **Pré-condições:** Corredor autenticado e com vínculo ativo.
+- **Fluxo principal:** O corredor informa a carga de treino da semana; o sistema salva o registro para a análise semanal.
+- **Fluxos alternativos e/ou de exceção:** Não identificados na elicitação; dependem da resposta à PV02.
+- **Pós-condições:** Carga semanal de treino registrada para a análise semanal.
+
+#### UC07 — Revisar relatório semanal
+- **Nome:** UC07 — Revisar relatório semanal
+- **Objetivo:** Permitir que a nutricionista analise no Portal Web o relatório preliminar ("palpite") gerado pela API.
 - **Atores envolvidos:** Nutricionista.
 - **Pré-condições:** Fechamento semanal dos dados do corredor; nutricionista autenticada no Portal Web.
-- **Fluxo principal:** A API cruza o perfil do corredor, o gasto calórico de treino, a quantidade × lista de compras (balizador) e os relatos por voz com o **Guia Alimentar para a População Brasileira**, gerando um relatório semanal preliminar ("palpite" do que consome vs. deveria consumir). A nutricionista acessa o Portal Web, analisa os dados, edita as recomendações/metas semanais se necessário e confirma a validação.
-- **Fluxos alternativos e/ou de exceção:**
-  - *Alternativo (Validação sem necessidade de edição):* Se a análise preliminar da API estiver adequada, a nutricionista aprova diretamente o relatório.
-  - *Exceção (Baixa amostragem na semana ou risco nutricional):* Se o aluno registrou poucos dias na semana (hipótese do BMAD) ou apresenta restrição/déficit calórico incompatível com o treino, a nutricionista baseia a orientação na lista de compras declarada, reescreve a meta e adiciona um alerta nutricional.
-- **Pós-condições:** Relatório semanal validado pela nutricionista e liberado para visualização no app do aluno.
+- **Fluxo principal:** A API cruza o perfil, o gasto calórico de treino, a quantidade × lista de compras (balizador) e os relatos por voz com o **Guia Alimentar para a População Brasileira** e gera o relatório preliminar; a nutricionista abre o relatório e analisa os dados. Se as metas precisarem de ajuste, ela edita as metas (UC08).
+- **Fluxos alternativos e/ou de exceção:** *Exceção (Baixa amostragem na semana ou risco nutricional):* se o aluno registrou poucos dias (hipótese PV04) ou apresenta déficit calórico incompatível com o treino, a nutricionista baseia a orientação na lista de compras declarada e ajusta as metas (UC08).
+- **Pós-condições:** Relatório revisado e pronto para validação (UC09).
 
-#### UC05 — Consultar relatório semanal e metas
-- **Nome:** UC05 — Consultar relatório semanal e metas
-- **Objetivo:** Permitir que o corredor consulte no aplicativo sua análise nutricional semanal validada e as metas para a próxima semana.
+#### UC08 — Editar metas semanais
+- **Nome:** UC08 — Editar metas semanais («extend» de UC07)
+- **Objetivo:** Permitir que a nutricionista ajuste as recomendações e metas semanais do relatório preliminar.
+- **Atores envolvidos:** Nutricionista.
+- **Pré-condições:** Relatório em revisão (UC07) com metas que precisam de ajuste (ponto de extensão).
+- **Fluxo principal:** A nutricionista edita as recomendações/metas semanais e salva; o sistema atualiza o relatório.
+- **Fluxos alternativos e/ou de exceção:** *Alternativo (Baixa amostragem ou risco nutricional):* a nutricionista reescreve a meta com base na lista de compras declarada e adiciona um alerta nutricional.
+- **Pós-condições:** Relatório com metas atualizadas, ainda pendente de validação (UC09).
+
+#### UC09 — Validar relatório semanal
+- **Nome:** UC09 — Validar relatório semanal
+- **Objetivo:** Garantir que só relatórios aprovados pela nutricionista cheguem ao corredor.
+- **Atores envolvidos:** Nutricionista.
+- **Pré-condições:** Relatório revisado (UC07), com ou sem edição de metas (UC08).
+- **Fluxo principal:** A nutricionista confirma a validação; o sistema marca o relatório como validado e o libera no app do aluno.
+- **Fluxos alternativos e/ou de exceção:** *Alternativo (Validação sem necessidade de edição):* se a análise preliminar da API estiver adequada, a nutricionista valida o relatório logo após a revisão, sem passar pelo UC08.
+- **Pós-condições:** Relatório semanal validado e liberado para consulta no app (UC10).
+
+#### UC10 — Consultar relatório semanal
+- **Nome:** UC10 — Consultar relatório semanal
+- **Objetivo:** Permitir que o corredor consulte no aplicativo sua análise nutricional semanal validada e as metas da próxima semana.
 - **Atores envolvidos:** Corredor / Aluno (CPF).
-- **Pré-condições:** Corredor autenticado e com vínculo ativo. A consulta do conteúdo exige que o relatório tenha sido validado pela nutricionista no Portal Web (UC04).
-- **Fluxo principal:** O corredor abre o aplicativo móvel, seleciona o relatório da semana e visualiza o comparativo entre o que consumiu e o recomendado pelo Guia Alimentar Brasileiro para seu perfil/treino, além das metas semanais editadas e validadas pela nutricionista.
-- **Fluxos alternativos e/ou de exceção:**
-  - *Exceção (Relatório ainda pendente de validação):* Caso a nutricionista ainda não tenha concluído a validação da semana, o aplicativo exibe o status de "Aguardando validação da nutricionista", não liberando o relatório bruto da API sem revisão humana.
-- **Pós-condições:** O aplicativo exibe as orientações e metas validadas ou o status de espera, conforme o estado do relatório.
+- **Pré-condições:** Corredor autenticado e com vínculo ativo; o conteúdo exige relatório validado (UC09).
+- **Fluxo principal:** O corredor seleciona a semana e visualiza o comparativo entre o que consumiu e o recomendado pelo Guia Alimentar Brasileiro para seu perfil/treino, com as metas validadas pela nutricionista.
+- **Fluxos alternativos e/ou de exceção:** *Exceção (Relatório pendente de validação):* o aplicativo exibe "Aguardando validação da nutricionista" e não libera o relatório bruto da API sem revisão humana.
+- **Pós-condições:** O aplicativo exibe o relatório e as metas validados ou o status de espera.
 
 ## 2.2. Escopo Inicial
 A versão inicial (**MVP**) contempla exclusivamente o foco em **treino e nutrição para assessorias de corrida**:
@@ -305,6 +361,20 @@ Após a sessão de elicitação, o grupo executou o workflow `bmad-prd` (reprodu
    - **Interpretações realizadas pelo próprio grupo:** preservação do histórico do CPF quando desvinculado de um CNPJ e restrição de acesso da assessoria aos dados alimentares e financeiros, ambas como propostas a validar. O bloqueio do relatório até a validação traduz a regra informada pela cliente em comportamento do aplicativo.
    - **Informações sugeridas/presumidas pela IA no PRD:** liberação automática de prévia em 24h (modificada/rejeitada pelo grupo), checkout financeiro automático no MVP (modificado pelo grupo), cálculo de pegada de CO₂ e ranking gamificado entre alunos (descartados pelo grupo).
    - **Questões que ainda necessitam de validação com a cliente:** PV01 (alocação/custo da nutricionista), PV02 (quem informa o treino semanal sem Strava no MVP), PV03 (inclusão de alergias/patologias no cadastro), PV04 (confirmação visual pós-áudio e semanas com poucos registros) e PV05 (limites de CPFs por plano e SLA da nutricionista).
+5. **Rastreabilidade dos casos de uso (seção 2.1):**
+
+| Caso de uso | Origem principal | Hipótese/pendência |
+| :--- | :--- | :--- |
+| UC01 Vincular aluno à assessoria | Entrevista (acesso liga CNPJ a CPF; não é *white-label*) | — |
+| UC02 Inativar vínculo do aluno | Entrevista (vínculo CNPJ ↔ CPF) | Preservação do histórico: interpretação do grupo |
+| UC03 Cadastrar perfil | Entrevista (altura, peso, nascimento, gênero, objetivo, onde compra) | Alergias/patologias: Party Mode (PV03) |
+| UC04 Cadastrar lista de compras | Entrevista (lista de compra; balizador Quantidade × Compra) | — |
+| UC05 Registrar refeição por voz | Entrevista (*speech-to-text*) | Confirmação pós-áudio: Party Mode (PV04) |
+| UC06 Informar treino semanal | Entrevista (gasto calórico do treino; Strava fora do MVP) | Registro manual: premissa do BMAD, FR-08 (PV02) |
+| UC07 Revisar relatório semanal | Entrevista (Guia Alimentar; revisão pela nutricionista) | Semanas com poucos registros: Party Mode (PV04) |
+| UC08 Editar metas semanais | Entrevista (edição do relatório pela nutricionista) | — |
+| UC09 Validar relatório semanal | Entrevista (validação obrigatória da nutricionista) | FR-15 modificado pelo grupo |
+| UC10 Consultar relatório semanal | Entrevista (relatório semanal ao aluno) | Bloqueio até a validação: interpretação do grupo |
 
 ---
 

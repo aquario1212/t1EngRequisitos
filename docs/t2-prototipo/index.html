@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palpite — Protótipo funcional</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --g: #1f8a5b; --g2: #e7f4ee; --ink: #1d2733; --mut: #6b7785; --line: #dde3e8; --bg: #f3f5f7; --warn: #b5651d; --warn2: #fdf1e4; --red: #b3261e; --red2: #fbeceb; }
+body { font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #e9edf0; font-size: 14px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+input, select, textarea { border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; background: #fff; width: 100%; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--g); outline-offset: -1px; }
+input.bad { border-color: var(--red); }
+
+/* barra do protótipo */
+.proto { display: flex; align-items: center; gap: 10px; padding: 10px 20px; background: #1d2733; color: #fff; flex-wrap: wrap; }
+.proto b { margin-right: 8px; }
+.proto button { color: #fff; padding: 6px 12px; border-radius: 8px; border: 1px solid #4a5868; }
+.proto button.on { background: var(--g); border-color: var(--g); }
+.proto .sp { flex: 1; }
+.canvas { display: flex; gap: 40px; padding: 30px; justify-content: center; align-items: flex-start; }
+.info { width: 280px; background: #fff; border-radius: 12px; padding: 16px; border: 1px solid var(--line); font-size: 13px; line-height: 1.5; }
+.info h4 { font-size: 12px; color: var(--mut); text-transform: uppercase; letter-spacing: .5px; margin: 10px 0 4px; }
+.info h4:first-child { margin-top: 0; }
+.label { text-align: center; color: var(--mut); font-size: 13px; margin-top: 10px; }
+
+/* celular */
+.phone { width: 360px; height: 740px; background: #fff; border: 10px solid #1d2733; border-radius: 40px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+.status { height: 28px; display: flex; justify-content: space-between; padding: 6px 22px 0; font-size: 12px; font-weight: 600; }
+.top { padding: 10px 18px 14px; border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 20px; }
+.top p { color: var(--mut); font-size: 12px; margin-top: 2px; }
+.body { flex: 1; padding: 14px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.tabs { display: flex; border-top: 1px solid var(--line); height: 58px; flex-shrink: 0; }
+.tabs button { flex: 1; text-align: center; font-size: 11px; color: var(--mut); padding-top: 8px; position: relative; }
+.tabs button b { display: block; font-size: 18px; font-weight: 400; }
+.tabs .on { color: var(--g); font-weight: 600; }
+.dot { position: absolute; top: 6px; right: 26px; width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+.brand { color: var(--g); font-weight: 800; letter-spacing: -0.5px; }
+.mic { margin: 30px auto 12px; width: 150px; height: 150px; border-radius: 50%; background: var(--g); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 16px var(--g2), 0 0 0 32px #f3faf6; }
+.mic.rec { background: var(--red); box-shadow: 0 0 0 16px var(--red2), 0 0 0 32px #fdf6f5; }
+.micic { display: flex; flex-direction: column; align-items: center; }
+.micic i { display: block; background: #fff; }
+
+/* comuns */
+.btn { display: block; width: 100%; text-align: center; background: var(--g); color: #fff; padding: 12px; border-radius: 10px; font-weight: 600; }
+.btn.sec { background: #fff; color: var(--g); border: 1.5px solid var(--g); }
+.btn.sm { width: auto; padding: 10px 22px; }
+.link { color: var(--g); font-weight: 600; }
+.link.red { color: var(--red); }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.muted { color: var(--mut); font-size: 12px; }
+.chip { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 99px; background: var(--g2); color: var(--g); font-weight: 600; white-space: nowrap; }
+.chip.warn { background: var(--warn2); color: var(--warn); }
+.chip.off { background: #eceff2; color: var(--mut); }
+.alert { background: var(--warn2); color: var(--warn); border-radius: 10px; padding: 8px 10px; font-size: 12px; }
+.err { background: var(--red2); color: var(--red); border-radius: 10px; padding: 8px 10px; font-size: 12px; }
+.ok { background: var(--g2); color: var(--g); border-radius: 10px; padding: 8px 10px; font-size: 12px; }
+.bar { height: 8px; background: #eceff2; border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--g); }
+.bar.w i { background: var(--warn); }
+.qty { width: 56px; padding: 5px 8px; text-align: right; }
+.ib { color: var(--mut); padding: 2px 4px; }
+.toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); background: #1d2733; color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+
+/* web */
+.web { width: 1220px; height: 740px; background: var(--bg); border: 1px solid #c9d1d8; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.wbar { height: 34px; background: #dfe4e8; display: flex; align-items: center; padding: 0 12px; gap: 6px; flex-shrink: 0; }
+.wbar i { width: 11px; height: 11px; border-radius: 50%; background: #b9c2ca; display: inline-block; }
+.wbar span { margin-left: 16px; background: #fff; border-radius: 6px; padding: 3px 12px; font-size: 12px; color: var(--mut); width: 460px; }
+.wmain { flex: 1; display: flex; min-height: 0; }
+.side { width: 210px; background: #fff; border-right: 1px solid var(--line); padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
+.side .brand { font-size: 22px; margin-bottom: 4px; }
+.side .who { font-size: 12px; color: var(--mut); margin-bottom: 18px; }
+.side button { text-align: left; padding: 9px 10px; border-radius: 8px; color: var(--mut); }
+.side button.on { background: var(--g2); color: var(--g); font-weight: 600; }
+.content { flex: 1; padding: 22px 26px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+.content h2 { font-size: 22px; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
+th { background: #f7f9fa; color: var(--mut); font-weight: 600; font-size: 12px; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.panel h3 { font-size: 15px; margin-bottom: 10px; }
+.grid4 { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr auto; gap: 12px; align-items: end; }
+.cmp { display: grid; grid-template-columns: 150px 1fr 70px; gap: 8px 10px; align-items: center; font-size: 13px; }
+
+/* modo screenshot (#shot=NN): sem barra do protótipo e sem painel de informações */
+body.shot .proto, body.shot .info, body.shot .toast { display: none; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ---------- dados de exemplo (em memória, sem backend) ----------
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+
+function cpfValido(v) {
+  const d = v.replace(/\D/g, '');
+  if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+  for (const n of [9, 10]) {
+    let s = 0;
+    for (let i = 0; i < n; i++) s += +d[i] * (n + 1 - i);
+    if ((s * 10) % 11 % 10 !== +d[n]) return false;
+  }
+  return true;
+}
+const mascara = d => `***.${d.slice(3, 6)}.${d.slice(6, 9)}-**`;
+const formataCpf = d => `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
+
+const EXEMPLOS = {
+  almoco: { fala: 'duas escumadeiras de arroz, uma concha de feijão e dois ovos',
+    itens: [{ nome: 'Arroz', medida: '2 escumadeiras' }, { nome: 'Feijão', medida: '1 concha' }, { nome: 'Ovo', medida: '2 unidades' }] },
+  regional: { fala: 'duas escumadeiras de arroz, uma concha de feijão, dois ovos e um prato de arroz carreteiro',
+    itens: [{ nome: 'Arroz', medida: '2 escumadeiras' }, { nome: 'Feijão', medida: '1 concha' }, { nome: 'Ovo', medida: '2 unidades' }, { nome: 'Arroz carreteiro', medida: '1 prato', naoCatalogado: true }] },
+  ruido: { fala: '(áudio com muito ruído)', itens: [] },
+};
+
+const METAS_API = ['Incluir 1 fruta no lanche da tarde', 'Trocar o biscoito recheado do lanche por pão com ovo', 'Acrescentar 1 porção de legumes no jantar (cenoura ou abobrinha)'];
+
+function dadosIniciais() {
+  return {
+    perfil: 'corredor',
+    toast: '',
+    c: { tela: 'inicio', fase: 'pronto', exemplo: 'almoco', seg: 0, itens: [], tipo: 'Almoço', hoje: 2, notif: false, semana: '16/11 a 22/11',
+         lista: [{ nome: 'Arroz', qtd: 5, un: 'kg' }, { nome: 'Feijão', qtd: 2, un: 'kg' }, { nome: 'Banana', qtd: 12, un: 'un.' }, { nome: 'Ovos', qtd: 30, un: 'un.' }, { nome: 'Leite', qtd: 6, un: 'L' }],
+         listaAnterior: [{ nome: 'Arroz', qtd: 5, un: 'kg' }, { nome: 'Feijão', qtd: 2, un: 'kg' }, { nome: 'Banana', qtd: 12, un: 'un.' }, { nome: 'Macarrão', qtd: 2, un: 'pacote' }],
+         novo: { nome: '', qtd: '', un: 'kg' }, erro: '', ok: '',
+         treino: { n: 4, km: 32, esforco: 7 } },
+    a: { nome: '', cpf: '', email: '', erro: '', ok: '', busca: '',
+         alunos: [
+           { nome: 'Ana Rodrigues', cpf: '11144477735', data: '02/10/2026', ativo: true },
+           { nome: 'Marcos Lima', cpf: '39053344705', data: '15/09/2026', ativo: true },
+           { nome: 'Juliana Costa', cpf: '86288366757', data: '15/09/2026', ativo: false },
+           { nome: 'Pedro Alves', cpf: '12345678909', data: '01/09/2026', ativo: true },
+         ] },
+    n: { tela: 'fila', sel: null, erro: '', verOriginal: false },
+    relatorios: [
+      { id: 'carlos', aluno: 'Carlos Silva', semana: '16/11 a 22/11', status: 'pendente', perfil: 'Corre POA · 34 anos · 78 kg · 1,76 m · Objetivo: melhorar rendimento nos 10 km',
+        treino: '4 treinos · 32 km · esforço 7/10', registros: '5 de 7 dias · 14 refeições', compras: 'arroz 5 kg, feijão 2 kg, banana 12 un., ovos 30 un., leite 6 L, pão francês, macarrão', restricoes: 'intolerância à lactose',
+        barras: [['Feijão e leguminosas', 85, 'adequado'], ['Frutas', 40, 'abaixo'], ['Legumes e verduras', 25, 'abaixo'], ['Ultraprocessados', 60, 'acima']],
+        alertas: ['Item não catalogado: "arroz carreteiro" (classificado como prato misto de cereais)', 'Leite na lista de compras, aluno declarou intolerância à lactose'],
+        metasApi: METAS_API.slice(), metas: METAS_API.slice(),
+        recApi: 'Carlos, seu consumo de feijão está ótimo para o volume de treino. Use as bananas da sua compra antes dos treinos e prefira leite sem lactose.',
+        rec: 'Carlos, seu consumo de feijão está ótimo para o volume de treino. Use as bananas da sua compra antes dos treinos e prefira leite sem lactose.' },
+      { id: 'ana', aluno: 'Ana Rodrigues', semana: '16/11 a 22/11', status: 'pendente', perfil: 'Corre POA · 29 anos · 61 kg · 1,65 m · Objetivo: completar a meia maratona',
+        treino: '5 treinos · 45 km · esforço 8/10', registros: '2 de 7 dias · 4 refeições', compras: 'arroz 2 kg, lentilha 1 kg, maçã 10 un., aveia 500 g, frango 2 kg', restricoes: 'nenhuma declarada',
+        barras: [['Feijão e leguminosas', 55, 'abaixo'], ['Frutas', 70, 'adequado'], ['Legumes e verduras', 45, 'abaixo'], ['Ultraprocessados', 20, 'adequado']],
+        alertas: ['Baixa amostragem: menos de 3 dias com registro — relatório baseado na lista de compras'],
+        metasApi: ['Registrar pelo menos 4 dias de refeições', 'Incluir lentilha em 3 almoços da semana'], metas: ['Registrar pelo menos 4 dias de refeições', 'Incluir lentilha em 3 almoços da semana'],
+        recApi: 'Ana, com o volume de treino desta semana, aproveite a aveia e as maçãs da sua compra nos lanches.', rec: 'Ana, com o volume de treino desta semana, aproveite a aveia e as maçãs da sua compra nos lanches.' },
+      { id: 'marcos', aluno: 'Marcos Lima', semana: '16/11 a 22/11', status: 'pendente', perfil: 'Corre POA · 41 anos · 84 kg · 1,80 m · Objetivo: perder peso',
+        treino: 'Treino não informado', registros: '6 de 7 dias · 17 refeições', compras: 'pão francês, macarrão 3 pacotes, banana 6 un., ovos 12 un., refrigerante 4 L', restricoes: 'hipertensão',
+        barras: [['Feijão e leguminosas', 30, 'abaixo'], ['Frutas', 35, 'abaixo'], ['Legumes e verduras', 20, 'abaixo'], ['Ultraprocessados', 80, 'acima']],
+        alertas: ['Treino não informado na semana'],
+        metasApi: ['Trocar o refrigerante por água ou suco natural em 4 dias', 'Incluir feijão no almoço'], metas: ['Trocar o refrigerante por água ou suco natural em 4 dias', 'Incluir feijão no almoço'],
+        recApi: 'Marcos, comece trocando o refrigerante e incluindo o feijão no almoço.', rec: 'Marcos, comece trocando o refrigerante e incluindo o feijão no almoço.' },
+    ],
+    anterior: { semana: '09/11 a 15/11', barras: [['Feijão', 70, 'adequado'], ['Frutas', 30, 'abaixo'], ['Legumes', 20, 'abaixo'], ['Ultraprocessados', 70, 'acima']],
+      metas: ['Incluir feijão em 5 almoços', 'Trocar o refrigerante por água'], rec: 'Boa semana de treinos! O feijão já aparece na maioria dos almoços.', validadoPor: 'Dra. Camila Souza · CRN 2-12345' },
+  };
+}
+let S = dadosIniciais();
+let timer = null;
+
+const NUTRI = 'Dra. Camila Souza', CRN = '2-12345';
+const carlos = () => S.relatorios.find(r => r.id === 'carlos');
+
+function aviso(msg) { S.toast = msg; render(); setTimeout(() => { if (S.toast === msg) { S.toast = ''; render(); } }, 2600); }
+
+// ---------- ações: corredor ----------
+function irC(tela) { S.c.tela = tela; S.c.erro = ''; S.c.ok = ''; if (tela === 'relatorio') S.c.notif = false; if (tela !== 'inicio') pararTimer(); render(); }
+function pararTimer() { clearInterval(timer); timer = null; }
+function tocarMic() {
+  const c = S.c;
+  if (c.fase === 'gravando') { // parar
+    pararTimer(); c.fase = 'transcrevendo'; render();
+    setTimeout(() => {
+      const ex = EXEMPLOS[c.exemplo];
+      if (!ex.itens.length) { c.fase = 'erro'; render(); return; }
+      c.itens = clone(ex.itens);
+      const h = new Date().getHours();
+      c.tipo = h < 10 ? 'Café da manhã' : h < 15 ? 'Almoço' : h < 18 ? 'Lanche' : 'Jantar';
+      c.fase = 'pronto'; c.tela = 'confirmar'; render();
+    }, 1200);
+    return;
+  }
+  c.fase = 'gravando'; c.seg = 0; render();
+  timer = setInterval(() => {
+    c.seg++;
+    if (c.seg >= 60) return tocarMic(); // limite de 60 s (RF13)
+    const t = document.getElementById('tempo'); if (t) t.textContent = '● 0:' + String(c.seg).padStart(2, '0');
+    const f = document.getElementById('fala');
+    if (f) { const w = EXEMPLOS[c.exemplo].fala.split(' '); f.textContent = '"' + w.slice(0, Math.min(w.length, c.seg * 2)).join(' ') + '"'; }
+  }, 1000);
+}
+function digitar() {
+  const txt = prompt('Digite o que você comeu (ex.: 2 colheres de arroz, 1 banana):');
+  if (!txt) return;
+  S.c.itens = txt.split(/,| e /).map(s => s.trim()).filter(Boolean).map(s => ({ nome: s, medida: 'medida informada' }));
+  S.c.fase = 'pronto'; S.c.tela = 'confirmar'; render();
+}
+function editarItem(i) {
+  const it = S.c.itens[i];
+  const m = prompt(`Medida caseira de "${it.nome}":`, it.medida);
+  if (m && m.trim()) { it.medida = m.trim(); render(); }
+}
+function removerItem(i) { S.c.itens.splice(i, 1); render(); }
+function adicionarItemRefeicao() {
+  const n = prompt('Alimento:'); if (!n || !n.trim()) return;
+  const m = prompt('Medida caseira (ex.: 1 concha):') || '1 porção';
+  S.c.itens.push({ nome: n.trim(), medida: m.trim() }); render();
+}
+function confirmarRefeicao() {
+  if (!S.c.itens.length) { S.c.erro = 'Adicione pelo menos um alimento ou grave de novo.'; render(); return; }
+  S.c.tipo = document.getElementById('tipo').value;
+  S.c.hoje++; S.c.itens = []; S.c.tela = 'inicio'; S.c.fase = 'pronto';
+  aviso('Refeição salva no registro do dia');
+}
+function gravarDeNovo() { S.c.fase = 'pronto'; S.c.itens = []; S.c.tela = 'inicio'; render(); }
+
+function lerLista() { // guarda o que foi digitado antes de redesenhar
+  document.querySelectorAll('[data-qtd]').forEach(el => { S.c.lista[+el.dataset.qtd].qtd = el.value; });
+  const nn = document.getElementById('novoNome'); if (nn) S.c.novo = { nome: nn.value, qtd: document.getElementById('novoQtd').value, un: document.getElementById('novoUn').value };
+}
+function adicionarCompra() {
+  lerLista(); const n = S.c.novo; S.c.ok = '';
+  if (!n.nome.trim()) { S.c.erro = 'Informe o nome do alimento'; render(); return; }
+  if (!(+String(n.qtd).replace(',', '.') > 0)) { S.c.erro = 'Informe uma quantidade maior que zero'; render(); return; }
+  S.c.lista.push({ nome: n.nome.trim(), qtd: +String(n.qtd).replace(',', '.'), un: n.un });
+  S.c.novo = { nome: '', qtd: '', un: 'kg' }; S.c.erro = ''; render();
+}
+function removerCompra(i) { lerLista(); S.c.lista.splice(i, 1); render(); }
+function usarAnterior() { S.c.lista = clone(S.c.listaAnterior); S.c.erro = ''; S.c.ok = 'Lista da semana passada carregada. Edite só o que mudou.'; render(); }
+function salvarLista() {
+  lerLista(); S.c.ok = '';
+  if (!S.c.lista.length) { S.c.erro = 'Adicione pelo menos 1 item'; render(); return; }
+  const ruim = S.c.lista.find(it => !(+String(it.qtd).replace(',', '.') > 0));
+  if (ruim) { S.c.erro = `Informe uma quantidade maior que zero para "${ruim.nome}"`; render(); return; }
+  S.c.erro = ''; S.c.ok = 'Lista da semana salva'; render();
+}
+function salvarTreino() {
+  const n = +document.getElementById('tn').value, km = +String(document.getElementById('tkm').value).replace(',', '.'), e = +document.getElementById('te').value;
+  S.c.treino = { n, km, esforco: e }; S.c.ok = '';
+  if (!(n >= 0 && n <= 14 && Number.isInteger(n))) S.c.erro = 'Número de treinos deve ser de 0 a 14';
+  else if (!(km >= 0)) S.c.erro = 'Informe a distância total em km';
+  else if (!(e >= 1 && e <= 10)) S.c.erro = 'Percepção de esforço deve ser de 1 a 10';
+  else { S.c.erro = ''; S.c.ok = 'Treino da semana salvo'; }
+  render();
+}
+function trocarSemana() { S.c.semana = S.c.semana === '16/11 a 22/11' ? '09/11 a 15/11' : '16/11 a 22/11'; render(); }
+
+// ---------- ações: assessoria ----------
+function lerFormA() { for (const k of ['nome', 'cpf', 'email']) S.a[k] = document.getElementById('a_' + k).value; }
+function vincular() {
+  lerFormA(); const a = S.a; a.ok = '';
+  const d = a.cpf.replace(/\D/g, '');
+  if (!a.nome.trim() || !d || !a.email.trim()) { a.erro = 'Preencha nome, CPF e e-mail'; render(); return; }
+  if (!cpfValido(d)) { a.erro = 'CPF inválido'; render(); return; }
+  if (!/^\S+@\S+\.\S+$/.test(a.email.trim())) { a.erro = 'E-mail inválido'; render(); return; }
+  if (a.alunos.some(x => x.cpf === d && x.ativo)) { a.erro = 'Aluno já vinculado'; render(); return; }
+  const antigo = a.alunos.findIndex(x => x.cpf === d);
+  if (antigo >= 0) a.alunos.splice(antigo, 1);
+  a.alunos.unshift({ nome: a.nome.trim(), cpf: d, data: '23/11/2026', ativo: true });
+  a.erro = ''; a.ok = `${a.nome.trim()} vinculado. Convite de acesso enviado para ${a.email.trim()}.`;
+  a.nome = a.cpf = a.email = ''; render();
+}
+function inativar(i) {
+  const al = S.a.alunos[i];
+  if (!confirm(`Inativar o vínculo de ${al.nome}? O aluno não poderá enviar novos registros.`)) return;
+  al.ativo = false; S.a.ok = `Vínculo de ${al.nome} inativado. O histórico do aluno foi preservado.`; S.a.erro = ''; render();
+}
+function buscar(v) { S.a.busca = v; render(); const b = document.getElementById('busca'); b.focus(); b.setSelectionRange(v.length, v.length); }
+
+// ---------- ações: nutricionista ----------
+function abrirRel(id) { S.n.tela = 'revisar'; S.n.sel = id; S.n.erro = ''; S.n.verOriginal = false; render(); }
+function irN(tela) { S.n.tela = tela; S.n.erro = ''; render(); }
+function lerMetas() {
+  const r = S.relatorios.find(x => x.id === S.n.sel);
+  r.metas = [...document.querySelectorAll('[data-meta]')].map(el => el.value);
+  r.rec = document.getElementById('rec').value;
+  return r;
+}
+function addMeta() { lerMetas().metas.push(''); render(); const all = document.querySelectorAll('[data-meta]'); all[all.length - 1].focus(); }
+function delMeta(i) { lerMetas().metas.splice(i, 1); render(); }
+function verOriginal() { lerMetas(); S.n.verOriginal = !S.n.verOriginal; render(); }
+function validar() {
+  const r = lerMetas();
+  if (!r.metas.length) { S.n.erro = 'Inclua pelo menos uma meta antes de validar'; render(); return; }
+  if (r.metas.some(m => !m.trim())) { S.n.erro = 'Preencha a descrição de todas as metas antes de validar'; render(); return; }
+  const agora = new Date();
+  r.status = 'validado'; r.metas = r.metas.map(m => m.trim());
+  r.validadoEm = agora.toLocaleDateString('pt-BR') + ' ' + agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  if (r.id === 'carlos') S.c.notif = true;
+  S.n.tela = 'fila'; S.n.erro = '';
+  aviso(`Relatório de ${r.aluno} validado e liberado. O aluno foi notificado.`);
+}
+
+// ---------- telas ----------
+const micIcone = (cor = '#fff') => `<div class="micic"><i style="width:30px;height:50px;border-radius:16px;background:${cor}"></i><i style="width:48px;height:26px;background:none;border:5px solid ${cor};border-top:none;border-radius:0 0 26px 26px;margin-top:-14px"></i><i style="width:5px;height:12px;background:${cor}"></i><i style="width:26px;height:5px;border-radius:3px;background:${cor}"></i></div>`;
+
+function phone(tab, titulo, sub, corpo, hora = '9:41') {
+  const t = (id, ic, nome) => `<button class="${tab === id ? 'on' : ''}" onclick="irC('${id}')"><b>${ic}</b>${nome}${id === 'relatorio' && S.c.notif ? '<span class="dot"></span>' : ''}</button>`;
+  return `<div class="phone"><div class="status"><span>${hora}</span><span>4G ▮▮▮</span></div>
+    <div class="top"><h1>${titulo}</h1><p>${sub}</p></div>
+    <div class="body">${corpo}</div>
+    <div class="tabs">${t('inicio', '⌂', 'Início')}${t('compras', '🛒', 'Compras')}${t('treino', '⏱', 'Treino')}${t('relatorio', '▤', 'Relatório')}</div></div>`;
+}
+
+function telaInicio() {
+  const c = S.c, ex = EXEMPLOS[c.exemplo];
+  let meio;
+  if (c.fase === 'gravando' || c.fase === 'transcrevendo') {
+    const fala = c.fase === 'transcrevendo' || S.shot ? ex.fala : ex.fala.split(' ').slice(0, c.seg * 2).join(' ');
+    meio = `<button class="mic rec" onclick="tocarMic()" aria-label="Parar gravação">${micIcone()}</button>
+      <div id="tempo" style="margin-top:22px;font-size:22px;font-weight:700;color:var(--red)">● 0:${String(S.shot ? 7 : c.seg).padStart(2, '0')}</div>
+      <div class="muted">${c.fase === 'transcrevendo' ? 'Transcrevendo...' : 'Gravando... toque para parar'}</div>
+      <div class="card" id="fala" style="margin-top:14px;text-align:left;font-style:italic;color:var(--mut);min-height:44px">"${esc(fala)}"</div>`;
+  } else if (c.fase === 'erro') {
+    meio = `<div class="mic" style="background:#c9d1d8;box-shadow:0 0 0 16px #eef1f3">${micIcone()}</div>
+      <div class="err" style="margin-top:20px;font-size:14px"><b>Não entendi o áudio</b><br>Tente falar mais perto do celular, em um lugar com menos barulho.</div>
+      <button class="btn" onclick="gravarDeNovo();tocarMic()">🎙 Gravar de novo</button>
+      <button class="btn sec" onclick="digitar()">⌨ Digitar</button>`;
+  } else {
+    meio = `<button class="mic" onclick="tocarMic()" aria-label="Gravar refeição">${micIcone()}</button>
+      <div style="margin-top:22px" class="muted">Toque no microfone para gravar</div>
+      <div class="card" style="margin-top:14px;text-align:left">
+        <div class="muted" style="margin-bottom:6px">Simulação: o que o áudio vai dizer</div>
+        <select onchange="S.c.exemplo=this.value">
+          <option value="almoco" ${c.exemplo === 'almoco' ? 'selected' : ''}>Almoço (arroz, feijão e ovos)</option>
+          <option value="regional" ${c.exemplo === 'regional' ? 'selected' : ''}>Com prato regional (não catalogado)</option>
+          <option value="ruido" ${c.exemplo === 'ruido' ? 'selected' : ''}>Áudio com muito ruído (falha)</option>
+        </select></div>`;
+  }
+  const corpo = `<div style="text-align:center;display:flex;flex-direction:column;gap:6px">
+    <div style="margin-top:18px;font-size:15px;font-weight:600">O que você comeu?</div>
+    <div class="muted">Fale em medidas caseiras: "duas escumadeiras de arroz, uma concha de feijão..."</div>
+    ${meio}</div>`;
+  return phone('inicio', 'Olá, Carlos', `Segunda, 23/11 · ${c.hoje} refeições registradas hoje`, corpo, '12:30');
+}
+
+function telaConfirmar() {
+  const c = S.c;
+  const tipos = ['Café da manhã', 'Almoço', 'Lanche', 'Jantar'].map(t => `<option ${t === c.tipo ? 'selected' : ''}>${t}</option>`).join('');
+  const cards = c.itens.map((it, i) => `<div class="card" ${it.naoCatalogado ? 'style="border-color:#efc79d"' : ''}><div class="row">
+      <div><b>${esc(it.nome)}</b><div class="muted">${esc(it.medida)}</div></div>
+      <span><button class="ib" onclick="editarItem(${i})" title="Editar">✎</button><button class="ib" onclick="removerItem(${i})" title="Remover">✕</button></span></div>
+      ${it.naoCatalogado ? '<div style="margin-top:6px"><span class="chip warn">será revisado pela nutricionista</span></div>' : ''}</div>`).join('');
+  const corpo = `<div class="row"><span class="muted">Refeição</span><select id="tipo" style="width:150px;padding:5px 10px">${tipos}</select></div>
+    ${cards}
+    <button class="link" style="text-align:left;font-weight:400;color:var(--mut)" onclick="adicionarItemRefeicao()">+ Adicionar item</button>
+    ${c.erro ? `<div class="err">${esc(c.erro)}</div>` : ''}
+    <div style="flex:1"></div>
+    <button class="btn" onclick="confirmarRefeicao()">Confirmar</button>
+    <div class="row" style="justify-content:center;gap:24px"><button class="muted" onclick="gravarDeNovo()">🎙 Gravar de novo</button><button class="muted" onclick="digitar()">⌨ Digitar</button></div>`;
+  return phone('inicio', 'Confira sua refeição', 'Toque em ✎ para corrigir um item', corpo, '12:30');
+}
+
+function telaCompras() {
+  const c = S.c;
+  const itens = c.lista.map((it, i) => `<div class="card"><div class="row"><b>${esc(it.nome)}</b>
+      <div class="row"><input class="qty" data-qtd="${i}" value="${esc(it.qtd)}" inputmode="decimal"><span class="muted" style="width:40px">${esc(it.un)}</span><button class="ib" onclick="removerCompra(${i})" title="Remover">✕</button></div></div></div>`).join('');
+  const un = ['kg', 'g', 'L', 'un.', 'pacote'].map(u => `<option ${u === c.novo.un ? 'selected' : ''}>${u}</option>`).join('');
+  const corpo = `<button class="btn sec" onclick="usarAnterior()">↺ Usar lista anterior</button>
+    ${itens || '<div class="muted" style="text-align:center;padding:20px">Nenhum item na lista.</div>'}
+    <div class="card" style="border-style:dashed">
+      <div class="muted" style="margin-bottom:6px">Adicionar item</div>
+      <div class="row"><input id="novoNome" placeholder="Alimento" value="${esc(c.novo.nome)}" style="flex:1">
+        <input id="novoQtd" placeholder="Qtd" value="${esc(c.novo.qtd)}" style="width:56px" inputmode="decimal">
+        <select id="novoUn" style="width:74px;padding:9px 4px">${un}</select></div>
+      <button class="link" style="margin-top:8px" onclick="adicionarCompra()">+ Adicionar</button>
+    </div>
+    ${c.erro ? `<div class="err">${esc(c.erro)}</div>` : ''}${c.ok ? `<div class="ok">✓ ${esc(c.ok)}</div>` : ''}
+    <div style="flex:1"></div>
+    <button class="btn" onclick="salvarLista()">Salvar lista</button>`;
+  return phone('compras', 'Lista de compras', 'Semana de 23/11 a 29/11', corpo);
+}
+
+function telaTreino() {
+  const c = S.c, t = c.treino;
+  const corpo = `<div class="muted">Sem integração com aplicativos de corrida no MVP: informe o resumo da semana.</div>
+    <label class="muted">Número de treinos (0 a 14)</label><input id="tn" type="number" value="${t.n}">
+    <label class="muted">Distância total (km)</label><input id="tkm" value="${t.km}" inputmode="decimal">
+    <label class="muted">Percepção de esforço (1 a 10)</label><input id="te" type="number" value="${t.esforco}">
+    ${c.erro ? `<div class="err">${esc(c.erro)}</div>` : ''}${c.ok ? `<div class="ok">✓ ${esc(c.ok)}</div>` : ''}
+    <div style="flex:1"></div><button class="btn" onclick="salvarTreino()">Salvar treino</button>`;
+  return phone('treino', 'Treino da semana', '16/11 a 22/11 · pode ser alterado até o fechamento', corpo);
+}
+
+function barrasApp(barras) {
+  return `<div style="display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin-top:10px;font-size:12px">
+    ${barras.map(([n, v, s]) => `<span>${n.split(' ')[0]}</span><div class="bar ${s === 'adequado' ? '' : 'w'}"><i style="width:${v}%"></i></div>`).join('')}</div>`;
+}
+function telaRelatorio() {
+  const c = S.c;
+  const anterior = c.semana === '09/11 a 15/11';
+  const r = carlos();
+  const nav = `‹ <button onclick="trocarSemana()" class="link" style="font-weight:400">${c.semana}</button> ›`;
+  if (!anterior && r.status !== 'validado') {
+    const corpo = `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px">
+      <div style="font-size:52px">⏳</div>
+      <div style="font-size:16px;font-weight:600">Aguardando validação da nutricionista</div>
+      <div class="muted" style="max-width:250px">Seu relatório desta semana está sendo revisado. Você recebe uma notificação assim que ele for liberado.</div>
+      <button class="btn sec" style="margin-top:18px;width:230px" onclick="trocarSemana()">Ver semana anterior</button></div>`;
+    return phone('relatorio', 'Relatório semanal', nav, corpo);
+  }
+  const d = anterior ? S.anterior : { barras: r.barras, metas: r.metas, rec: r.rec, validadoPor: `${NUTRI} · CRN ${CRN}` };
+  const corpo = `<div class="row"><span class="chip">✓ Validado</span><span class="muted">${d.validadoPor}</span></div>
+    <div class="card"><b>Sua semana x Guia Alimentar</b>${barrasApp(d.barras)}</div>
+    <div class="card"><b>Metas desta semana</b><div style="margin-top:8px;line-height:1.7;font-size:13px">${d.metas.map(m => `☐ ${esc(m)}`).join('<br>')}</div></div>
+    <div class="card" style="background:var(--g2);border-color:var(--g2);font-size:13px;line-height:1.5">"${esc(d.rec)}"</div>
+    <div class="muted" style="font-size:11px">Baseado no Guia Alimentar para a População Brasileira. Não substitui consulta individual.</div>
+    ${anterior ? '' : '<button class="btn sec" onclick="trocarSemana()">Ver semana anterior</button>'}`;
+  return phone('relatorio', 'Relatório semanal', nav, corpo);
+}
+
+function web(url, who, menu, conteudo) {
+  return `<div class="web"><div class="wbar"><i></i><i></i><i></i><span>portal.palpite.com.br/${url}</span></div>
+    <div class="wmain"><div class="side"><div class="brand">Palpite</div><div class="who">${who}</div>${menu}</div>
+    <div class="content">${conteudo}</div></div></div>`;
+}
+
+function telaAssessoria() {
+  const a = S.a, ativos = a.alunos.filter(x => x.ativo).length;
+  const q = a.busca.trim().toLowerCase();
+  const linhas = a.alunos.map((x, i) => ({ x, i })).filter(({ x }) => !q || x.nome.toLowerCase().includes(q) || x.cpf.includes(q.replace(/\D/g, '') || '§')).map(({ x, i }) => `<tr>
+      <td>${x.data === '23/11/2026' ? `<b>${esc(x.nome)}</b>` : esc(x.nome)}</td><td>${mascara(x.cpf)}</td><td>${x.data}</td>
+      <td><span class="chip ${x.ativo ? '' : 'off'}">${x.ativo ? 'Ativo' : 'Inativo'}</span></td>
+      <td>${x.ativo ? `<button class="link red" style="font-weight:400" onclick="inativar(${i})">Inativar</button>` : '<span class="muted">—</span>'}</td></tr>`).join('');
+  const conteudo = `<div class="row"><h2>Alunos vinculados</h2><span class="muted">${ativos} de 50 vagas do plano em uso</span></div>
+    <div class="panel"><h3>Vincular aluno</h3>
+      <div class="grid4">
+        <div><div class="muted" style="margin-bottom:4px">Nome *</div><input id="a_nome" value="${esc(a.nome)}" placeholder="Nome do aluno"></div>
+        <div><div class="muted" style="margin-bottom:4px">CPF *</div><input id="a_cpf" value="${esc(a.cpf)}" placeholder="000.000.000-00" class="${a.erro.includes('CPF') || a.erro.includes('vinculado') ? 'bad' : ''}"></div>
+        <div><div class="muted" style="margin-bottom:4px">E-mail *</div><input id="a_email" value="${esc(a.email)}" placeholder="aluno@email.com"></div>
+        <button class="btn sm" onclick="vincular()">Vincular aluno</button>
+      </div>
+      ${a.erro ? `<div class="err" style="margin-top:10px">${esc(a.erro)}</div>` : a.ok ? `<div class="ok" style="margin-top:10px">✓ ${esc(a.ok)}</div>` : '<div class="muted" style="margin-top:10px">O aluno recebe um convite por e-mail para baixar o app. CPF inválido ou já vinculado é recusado.</div>'}
+    </div>
+    <div class="row"><input id="busca" style="width:320px" placeholder="Buscar por nome ou CPF" value="${esc(a.busca)}" oninput="buscar(this.value)"><span class="muted">${a.alunos.length} alunos</span></div>
+    <table><tr><th>Aluno</th><th>CPF</th><th>Vinculado em</th><th>Status</th><th>Ação</th></tr>${linhas}</table>
+    <div class="muted">Por privacidade (LGPD), a assessoria vê apenas o vínculo dos alunos. Dados alimentares e de compras não são exibidos.</div>`;
+  return web('assessoria/alunos', 'Corre POA · CNPJ 12.345.678/0001-90', '<button class="on">Alunos</button><button>Ajuda</button>', conteudo);
+}
+
+function menuNutri() {
+  const p = S.relatorios.filter(r => r.status === 'pendente').length;
+  return `<button class="${S.n.tela !== 'validados' ? 'on' : ''}" onclick="irN('fila')">Relatórios pendentes (${p})</button>
+    <button class="${S.n.tela === 'validados' ? 'on' : ''}" onclick="irN('validados')">Validados</button><button>Ajuda</button>`;
+}
+function telaFila() {
+  const pend = S.relatorios.filter(r => r.status === 'pendente');
+  const linhas = pend.map(r => `<tr><td><b>${r.aluno}</b></td><td>Corre POA</td><td>${r.semana}</td><td>${r.alertas.length ? `<span class="chip warn">${r.alertas.length} alerta(s)</span>` : '—'}</td>
+      <td><span class="chip warn">Aguardando validação</span></td><td><button class="link" onclick="abrirRel('${r.id}')">Revisar →</button></td></tr>`).join('');
+  const conteudo = `<h2>Relatórios aguardando validação</h2>
+    <div class="muted">Gerados pela API no fechamento do ciclo semanal (domingo, 22/11). Nenhum relatório chega ao aluno sem a sua validação.</div>
+    ${pend.length ? `<table><tr><th>Aluno</th><th>Assessoria</th><th>Semana</th><th>Alertas</th><th>Status</th><th></th></tr>${linhas}</table>` : '<div class="panel" style="text-align:center">✓ Todos os relatórios da semana foram validados.</div>'}`;
+  return web('nutricionista/relatorios', `${NUTRI} · CRN ${CRN}`, menuNutri(), conteudo);
+}
+function telaValidados() {
+  const v = S.relatorios.filter(r => r.status === 'validado');
+  const linhas = v.map(r => `<tr><td><b>${r.aluno}</b></td><td>${r.semana}</td><td>${r.validadoEm}</td><td>${NUTRI} · CRN ${CRN}</td><td>${r.metas.join(' | ') !== r.metasApi.join(' | ') || r.rec !== r.recApi ? 'Editado' : 'Sem edição'}</td></tr>`).join('');
+  const conteudo = `<h2>Relatórios validados</h2>${v.length ? `<table><tr><th>Aluno</th><th>Semana</th><th>Validado em</th><th>Responsável</th><th>Versão</th></tr>${linhas}</table>` : '<div class="muted">Nenhum relatório validado nesta semana ainda.</div>'}`;
+  return web('nutricionista/validados', `${NUTRI} · CRN ${CRN}`, menuNutri(), conteudo);
+}
+function telaRevisar() {
+  const r = S.relatorios.find(x => x.id === S.n.sel);
+  const metas = r.metas.map((m, i) => `<div class="row"><input data-meta="${i}" value="${esc(m)}" placeholder="Descreva a meta" class="${S.n.erro && !m.trim() ? 'bad' : ''}"><button class="ib" onclick="delMeta(${i})" title="Remover meta">✕</button></div>`).join('');
+  const conteudo = `<div class="row"><div><button class="link" style="font-weight:400" onclick="irN('fila')">← Voltar à fila</button><h2>${r.aluno} · semana ${r.semana}</h2><div class="muted">${r.perfil}</div></div><span class="chip warn">Aguardando validação</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="panel"><h3>Dados da semana</h3><div class="muted" style="line-height:1.7">
+          <b style="color:var(--ink)">Treino:</b> ${r.treino}<br><b style="color:var(--ink)">Registros:</b> ${r.registros}<br>
+          <b style="color:var(--ink)">Compras:</b> ${r.compras}<br><b style="color:var(--ink)">Restrições:</b> ${r.restricoes}</div></div>
+        <div class="panel"><h3>Comparativo com o Guia Alimentar</h3><div class="cmp">
+          ${r.barras.map(([n, v, s]) => `<span>${n}</span><div class="bar ${s === 'adequado' ? '' : 'w'}"><i style="width:${v}%"></i></div><span class="muted">${s}</span>`).join('')}</div></div>
+        ${r.alertas.map(t => `<div class="alert">⚠ ${t}</div>`).join('')}
+      </div>
+      <div class="panel" style="display:flex;flex-direction:column;gap:10px">
+        <h3>Metas da próxima semana <span class="muted" style="font-weight:400">(editáveis)</span></h3>
+        ${metas}
+        <button class="link" style="text-align:left;font-weight:400" onclick="addMeta()">+ Adicionar meta</button>
+        <h3 style="margin-top:6px">Recomendação</h3>
+        <textarea id="rec" rows="4" style="line-height:1.5">${esc(r.rec)}</textarea>
+        <button class="muted" style="text-align:left" onclick="verOriginal()">Versão original da API guardada · ${S.n.verOriginal ? 'Ocultar' : 'Ver alterações'}</button>
+        ${S.n.verOriginal ? `<div class="card muted" style="line-height:1.6"><b>Original da API:</b><br>${r.metasApi.map((m, i) => `${i + 1}. ${esc(m)}`).join('<br>')}<br><i>${esc(r.recApi)}</i></div>` : ''}
+        ${S.n.erro ? `<div class="err">${esc(S.n.erro)}</div>` : ''}
+        <div style="flex:1"></div>
+        <div class="row"><span class="muted">Ao validar, o relatório é liberado ao aluno com seu nome e CRN.</span><button class="btn sm" onclick="validar()">Validar e liberar</button></div>
+      </div>
+    </div>`;
+  return web(`nutricionista/relatorios/${r.id}`, `${NUTRI} · CRN ${CRN}`, menuNutri(), conteudo);
+}
+
+// ---------- mapa: tela → User Story / BDD ----------
+const MAPA = {
+  inicio: ['US05 — Registrar refeição por voz', 'Registro do almoço por voz · Áudio incompreensível (escolha "ruído") · Alimento não catalogado (escolha "prato regional")'],
+  confirmar: ['US05 — Registrar refeição por voz', 'Corrigir um item antes de salvar (✎) · Confirmar salva a refeição'],
+  compras: ['US04 — Cadastrar lista de compras', 'Cadastro da lista da semana · Reaproveitar a lista anterior · Quantidade inválida (qtd 0)'],
+  treino: ['US06 — Informar treino semanal', 'Fora das 5 principais; formulário com validação de faixa'],
+  relatorio: ['US10 — Consultar relatório semanal', 'Relatório ainda não validado · Relatório validado disponível (após validar como Nutricionista) · Consultar uma semana anterior'],
+  assessoria: ['US01 — Vincular aluno à assessoria (e US02 — Inativar)', 'Vínculo de um aluno novo (ex.: CPF 529.982.247-25) · CPF inválido (123.456.789-00) · Aluno já vinculado (repita o CPF) · Inativar'],
+  fila: ['US07 / US09 — Revisar e validar relatório', 'Fila de relatórios "Aguardando validação"'],
+  revisar: ['US09 — Validar relatório semanal (US07, US08)', 'Validação do relatório · Validação após editar uma meta (Ver alterações) · Meta sem descrição (+ Adicionar meta e validar)'],
+  validados: ['US09 — Validar relatório semanal', 'Registro de quem validou, data e hora'],
+};
+function info(chave) {
+  const [us, bdd] = MAPA[chave];
+  return `<div class="info"><h4>Tela atual</h4><b>${us}</b><h4>Cenários BDD para testar</h4>${bdd}
+    <h4>Dica</h4>Valide o relatório de Carlos como <b>Nutricionista</b> e volte ao <b>Corredor</b>: a aba Relatório recebe a notificação e deixa de mostrar "Aguardando validação".</div>`;
+}
+
+// ---------- render ----------
+function barra() {
+  const b = (p, n) => `<button class="${S.perfil === p ? 'on' : ''}" onclick="S.perfil='${p}';pararTimer();render()">${n}</button>`;
+  return `<div class="proto"><b>Palpite · protótipo funcional</b>Perfil: ${b('corredor', '📱 Corredor (app)')}${b('nutricionista', '🩺 Nutricionista (portal)')}${b('assessoria', '🏃 Assessoria (portal)')}
+    <span class="sp"></span><button onclick="if(confirm('Voltar aos dados de exemplo?')){pararTimer();S=dadosIniciais();render()}">↺ Reiniciar dados</button></div>`;
+}
+function render() {
+  if (S.shot) return;
+  let tela, chave;
+  if (S.perfil === 'corredor') {
+    chave = S.c.tela;
+    tela = { inicio: telaInicio, confirmar: telaConfirmar, compras: telaCompras, treino: telaTreino, relatorio: telaRelatorio }[chave]();
+  } else if (S.perfil === 'assessoria') { chave = 'assessoria'; tela = telaAssessoria(); }
+  else { chave = S.n.tela; tela = { fila: telaFila, revisar: telaRevisar, validados: telaValidados }[chave](); }
+  document.getElementById('app').innerHTML = barra() + `<div class="canvas">${tela}${info(chave)}</div>` + (S.toast ? `<div class="toast">${esc(S.toast)}</div>` : '');
+}
+
+// ---------- modo screenshot: index.html#shot=01..05 (usado para gerar os PNGs do SRS) ----------
+function shot(n) {
+  S = dadosIniciais(); S.shot = true; document.body.classList.add('shot');
+  const par = (a, la, b, lb) => `<div class="canvas"><div>${a}<div class="label">${la}</div></div><div>${b}<div class="label">${lb}</div></div></div>`;
+  let html;
+  if (n === '01') {
+    S.a.alunos.unshift({ nome: 'Carlos Silva', cpf: '52998224725', data: '23/11/2026', ativo: true });
+    S.a.ok = 'Carlos Silva vinculado. Convite de acesso enviado para carlos@email.com.';
+    html = `<div class="canvas">${telaAssessoria()}</div>`;
+  } else if (n === '02') {
+    html = `<div class="canvas">${telaCompras()}</div>`;
+  } else if (n === '03') {
+    S.c.exemplo = 'regional'; S.c.fase = 'gravando'; const a = telaInicio();
+    S.c.fase = 'pronto'; S.c.itens = clone(EXEMPLOS.regional.itens); const b = telaConfirmar();
+    html = par(a, '1. Gravação', b, '2. Confirmação dos itens');
+  } else if (n === '04') {
+    S.n.sel = 'carlos'; html = `<div class="canvas">${telaRevisar()}</div>`;
+  } else if (n === '05') {
+    S.c.tela = 'relatorio'; const b = telaRelatorio();
+    const r = carlos(); r.status = 'validado'; r.metas[0] = 'Incluir 1 banana antes de cada treino'; const a = telaRelatorio();
+    html = par(a, 'Depois da validação', b, 'Antes da validação');
+  }
+  document.getElementById('app').innerHTML = html;
+}
+
+const m = location.hash.match(/shot=(\d+)/);
+if (m) shot(m[1]); else render();
+</script>
+</body>
+</html>
